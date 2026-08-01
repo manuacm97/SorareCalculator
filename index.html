@@ -67,6 +67,8 @@ main{max-width:820px;margin:0 auto;padding:12px 12px 0}
 .item:hover{background:rgba(79,140,255,.05)}
 .item:active{background:var(--surf2)}
 .item.out{opacity:.55}
+.item.isgrigio{filter:grayscale(1);opacity:.82}
+.item.isgrigio.out{filter:grayscale(1);opacity:.5}
 .item .mid{flex:1;min-width:0}
 .item .t1{font-weight:700;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}
 .item .t1 .nm-txt{overflow:hidden;text-overflow:ellipsis}
@@ -109,6 +111,9 @@ main{max-width:820px;margin:0 auto;padding:12px 12px 0}
 
 /* avatar giocatori */
 .avatar{width:40px;height:40px;border-radius:4px;object-fit:cover;background:var(--surf2);border:none;flex:none;display:block}
+.avwrap{position:relative;flex:none;display:inline-block;line-height:0}
+.numbadge{position:absolute;right:-5px;bottom:-5px;min-width:17px;height:17px;padding:0 3px;border-radius:3px;background:var(--surf2);border:1px solid var(--line2);color:var(--txt);font-size:.62rem;font-weight:800;display:grid;place-items:center;line-height:1;font-variant-numeric:tabular-nums}
+.st.cap{background:rgba(231,185,76,.16);color:var(--gold);border:1px solid rgba(231,185,76,.5);font-weight:900}
 
 /* team badge */
 .tb{display:inline-block;width:14px;height:14px;border-radius:2px;border:1px solid rgba(255,255,255,.25);flex:none;vertical-align:-2px}
@@ -123,6 +128,12 @@ main{max-width:820px;margin:0 auto;padding:12px 12px 0}
 .ico.g{background:rgba(231,185,76,.12);color:var(--gold)}
 
 .banner{display:none;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.07);color:var(--warn);border-radius:4px;padding:10px 14px;font-size:.84rem;line-height:1.45;margin-bottom:12px}
+.welcome{border:1px solid rgba(79,140,255,.35);background:linear-gradient(180deg,rgba(79,140,255,.09),rgba(79,140,255,.02));border-radius:6px;padding:16px;margin-bottom:14px}
+.welcome h3{font-size:1.05rem;font-weight:800;margin-bottom:6px}
+.welcome p{font-size:.86rem;color:var(--mut);line-height:1.55;margin-bottom:10px}
+.welcome ol{margin:0 0 12px 18px;padding:0;font-size:.86rem;color:var(--mut);line-height:1.7}
+.welcome ol li b{color:var(--txt)}
+.welcome .wbtns{display:flex;gap:8px;flex-wrap:wrap}
 .banner.on{display:block}
 .hint{color:var(--dim);font-size:.76rem;line-height:1.45;padding:10px 14px}
 
@@ -262,6 +273,7 @@ details.art .body td{padding:4px 6px;border-bottom:1px solid var(--line);color:v
 
 <!-- ROSA -->
 <section class="page on" id="pg-rosa">
+  <div id="onboard" style="display:none"></div>
   <div class="strip" id="rosaStrip"></div>
   <div class="banner" id="rosaBanner"></div>
   <div id="rosaList"></div>
@@ -322,6 +334,7 @@ details.art .body td{padding:4px 6px;border-bottom:1px solid var(--line);color:v
   </div>
 
   <div id="sub-gioc">
+    <div class="chips" id="statSeasonChips"></div>
     <div class="chips" id="statChips"></div>
     <div class="panel">
       <div class="lb-head" id="lbHead"></div>
@@ -462,99 +475,14 @@ function teamBadge(name){
 
 /* ---------- STATO INIZIALE (dati dal tuo Excel) ---------- */
 function defaultState(){
-  const P=(nome,a,b,c,u,sq,val,st,ra,rb)=>({id:uid(),nome,r1:a,r2:b||'',r3:c||'',u21:!!u,grigio:false,img:'',squadra:sq,valore:val,stip:st,rata1:ra,rata2:rb,status:'rosa'});
   return {
-    v:4,club:'La Mia Società',season:'2026/27',saldoIniziale:30.9,logo:'',kits:['','',''],
-    rosa:[
-      P('Lukasz Skorupski','PT','','',0,'Bologna',8.2,0.9,0.45,0.4),
-      P('Federico Ravaglia','PT','','',0,'Bologna',1.5,0.2,0.10,0.1),
-      P('Massimo Pessina','PT','','',0,'Bologna',0,0,0,0),
-      P('Simone Canestrelli','DC','','',0,'Pisa',7.0,0.8,0.40,0.4),
-      P('Berat Djimsiti','DC','','',0,'Atalanta',6.0,0.7,0.35,0.3),
-      P('Jacobo Ramon','DC','','',0,'Como',5.8,0.7,0.35,0.3),
-      P('Oumar Solet','DC','','',0,'Udinese',22.7,2.5,1.25,1.2),
-      P('Dodò','TD','ED','',0,'Fiorentina',24.0,2.4,1.20,1.2),
-      P('Gabriele Zappa','TD','ED','',0,'Cagliari',6.8,0.8,0.40,0.4),
-      P('Josh Doig','TS','ES','',0,'Sassuolo',5.0,0.5,0.25,0.2),
-      P('Giuseppe Pezzella','TS','ES','',0,'Cremonese',4.1,0.4,0.20,0.2),
-      P('Ivan Smolcic','TD','ED','',0,'Como',1.8,0.2,0.10,0.1),
-      P('Gianluca Gaetano','CC','TQ','',0,'Atalanta',4.0,0.4,0.20,0.2),
-      P('Jakub Piotrowski','CC','','',0,'Udinese',4.5,0.6,0.30,0.3),
-      P('Luka Modric','CC','','',0,'Milan',4.8,0.6,0.30,0.3),
-      P('Nicolas Kuhn','AD','AS','',0,'Como',12.0,1.3,0.65,0.6),
-      P('Matias Soule','AD','SP','',0,'Roma',41.4,4.5,2.25,2.2),
-      P('Oliver Sorensen','CC','','',0,'Parma',7.0,0.8,0.40,0.4),
-      P('Jari Vandeputte','TQ','AS','',0,'Cremonese',4.0,0.4,0.20,0.2),
-      P('Rafael Leao','SP','P','',0,'Milan',70.0,7.7,3.85,3.8),
-      P('Jamie Vardy','P','','',0,'Cremonese',1.0,0.1,0.05,0.0),
-      P('Antoine Bernede','CC','','',0,'Verona',2.5,0.3,0.15,0.1),
-      P('Riyad Idrissi','TS','ES','',0,'Cagliari',1.0,0.1,0.05,0.0),
-      P('Lorenzo Venturino','AD','AS','',0,'Genoa',1.5,0.2,0.10,0.1),
-      P('Antonio Vergara','TQ','','',0,'Napoli',7.7,0.9,0.45,0.4),
-      P('Gabriel Strefezza','AD','AS','',0,'Parma',7.0,0.8,0.40,0.4),
-    ],
-    ops:[
-      {id:uid(),data:'2026-07-01',op:'Pagamento seconda rata stadio',dare:'',avere:22,pm:''},
-      {id:uid(),data:'2026-07-01',op:'Manutenzione ordinaria Stadio',dare:'',avere:6,pm:''},
-      {id:uid(),data:'2026-06-22',op:'Rimborso Cmp Bernede',dare:1.6,avere:'',pm:''},
-      {id:uid(),data:'2026-07-01',op:'Extrabudget emesso dalla Federazione',dare:30,avere:'',pm:''},
-    ],
-    clausole:[
-      {id:uid(),desc:'Doig: bonus −1 a 27 presenze (prestito)',imp:-1,scad:'fine',incl:false},
-      {id:uid(),desc:'Doig: +5 per diritto di riscatto',imp:5,scad:'fine',incl:false},
-    ],
-    stats:[
-      ['Oumar Solet',31,2,1,0],['Luka Modric',29,2,2,0],['Matias Soule',28,5,5,0],['Jacobo Ramon',26,2,0,0],
-      ['Rafael Leao',25,8,2,0],['Jakub Piotrowski',22,1,0,0],['Giuseppe Pezzella',22,0,0,0],['Jamie Vardy',21,6,0,0],
-      ['Antoine Bernede',21,1,1,0],['Berat Djimsiti',20,0,0,0],['Gabriele Zappa',17,0,2,0],['Federico Ravaglia',16,0,0,0],
-      ['Simone Canestrelli',16,0,0,0],['Riyad Idrissi',15,1,0,0],['Oliver Sorensen',15,1,0,0],['Lukasz Skorupski',14,0,0,0],
-      ['Gianluca Gaetano',14,0,2,0],['Ivan Smolcic',14,0,1,0],['Dodò',13,0,0,0],['Gabriel Strefezza',13,1,2,0],
-      ['Saul Coco',11,0,0,1],['Nicolas Kuhn',10,0,0,0],['Jari Vandeputte',8,1,1,0],['Nikola Stulic',7,2,0,1],
-      ['Gaetano Oristanio',7,0,0,1],['Josh Doig',6,0,0,0],['Abdou Harroui',6,1,0,1],['Antonio Vergara',6,0,0,0],
-      ['Mattia Felici',5,0,1,1],['Massimo Pessina',3,0,0,0],['Lorenzo Venturino',2,0,0,0],['Michele Collocolo',1,0,0,1],
-    ].map(s=>({id:uid(),nome:s[0],p:s[1],g:s[2],a:s[3],gone:!!s[4],ruolo:''})),
+    v:5,club:'',season:'',saldoIniziale:0,logo:'',kits:['','',''],
+    rosa:[],
+    ops:[],
+    clausole:[],
+    stats:[],
     mercato:[],palmares:[],trofei:[],
-    seasons:[{
-      id:uid(),name:'2025/26',saldoIniziale:300,kits:['','',''],note:'Clausole: 03/06/26 El Aynaoui +7 · Doig −1 a 27 presenze e +5 diritto riscatto · 03/06/26 Stulic +3',
-      ops:[
-        {id:uid(),data:'2025-07-21',op:'Pagamento prima rata stadio',dare:'',avere:20,pm:''},
-        {id:uid(),data:'2025-07-21',op:'Manutenzione ordinaria',dare:'',avere:6,pm:''},
-        {id:uid(),data:'2025-09-12',op:'Acquisti liste estive',dare:'',avere:264.4,pm:''},
-        {id:uid(),data:'2025-09-16',op:'Premio 1ª Giornata FO Cup',dare:2,avere:'',pm:''},
-        {id:uid(),data:'2025-09-23',op:'Svincolo STR Calvin Stengs',dare:2.8,avere:'',pm:-4.2},
-        {id:uid(),data:'2025-09-23',op:'Acquisto Oliver Sorensen (7) e Mattia Felici (2,8)',dare:'',avere:9.8,pm:''},
-        {id:uid(),data:'2025-09-30',op:'Acquisto Antoine Bernede',dare:'',avere:2.5,pm:''},
-        {id:uid(),data:'2025-10-02',op:'Ceduto Neil El Aynaoui al Real Orgoglio (7+7)',dare:7,avere:'',pm:-1},
-        {id:uid(),data:'2025-10-06',op:'Premio 3ª Giornata Serie D/B',dare:2,avere:'',pm:''},
-        {id:uid(),data:'2025-10-06',op:'Svincolo STR Michele Collocolo',dare:1.2,avere:'',pm:-1.8},
-        {id:uid(),data:'2025-10-22',op:'Premio 4ª Giornata Serie D/B e FO Cup I turno',dare:3,avere:'',pm:''},
-        {id:uid(),data:'2025-10-27',op:'Premio 5ª Giornata Serie D/B',dare:4,avere:'',pm:''},
-        {id:uid(),data:'2025-10-30',op:'Premio passaggio 1° turno FO Cup',dare:2,avere:'',pm:''},
-        {id:uid(),data:'2025-11-10',op:'Multa non raggiungimento 11 titolari (Skorupski, Ravaglia)',dare:'',avere:1,pm:''},
-        {id:uid(),data:'2025-11-25',op:'Premio 9ª Giornata Serie D/B',dare:1,avere:'',pm:''},
-        {id:uid(),data:'2025-12-02',op:'Premio 10ª Giornata Serie D/B',dare:2,avere:'',pm:''},
-        {id:uid(),data:'2025-12-16',op:'Premio 12ª Giornata Serie D/B',dare:1,avere:'',pm:''},
-        {id:uid(),data:'2025-12-16',op:'Acquisto Ivan Smolcic (1,8) e Gianluca Gaetano (4)',dare:'',avere:5.8,pm:''},
-        {id:uid(),data:'2025-12-30',op:'Premio 13ª giornata Serie D/B',dare:1,avere:'',pm:''},
-        {id:uid(),data:'2025-12-30',op:'Premio passaggio 2° turno FO Cup',dare:4,avere:'',pm:''},
-        {id:uid(),data:'2025-12-30',op:'Prima Parte Stipendi Giocatori',dare:'',avere:13.6,pm:''},
-        {id:uid(),data:'2026-01-02',op:'Svincolo STR Mattia Felici',dare:1.3,avere:'',pm:-1.7},
-        {id:uid(),data:'2026-01-05',op:'Scambio Prestiti Dodò–Saul Coco con Galacticos',dare:'',avere:'',pm:''},
-        {id:uid(),data:'2026-01-05',op:'Ceduto Doig in prestito con diritto',dare:1,avere:'',pm:''},
-        {id:uid(),data:'2026-01-09',op:'Premio 15ª giornata Serie D/B',dare:1,avere:'',pm:''},
-        {id:uid(),data:'2026-01-20',op:'Ceduto Oristanio per Vandeputte e conguaglio',dare:3,avere:'',pm:0.7},
-        {id:uid(),data:'2026-02-05',op:'Acquisto Antonio Vergara (7,7) e Gabriel Strefezza (7)',dare:'',avere:14.7,pm:''},
-        {id:uid(),data:'2026-02-06',op:'Cessione Nikola Stulic ai Galacticos (2+3)',dare:2,avere:'',pm:0.8},
-        {id:uid(),data:'2026-02-24',op:'Svincolo Ordinario Abdou Harroui',dare:'',avere:1,pm:-2.8},
-        {id:uid(),data:'2026-03-03',op:'Premio 23ª giornata Serie D/B',dare:2,avere:'',pm:''},
-        {id:uid(),data:'2026-05-12',op:'Premio 32ª giornata Serie D/B',dare:2,avere:'',pm:''},
-        {id:uid(),data:'2026-05-18',op:'Premio 33ª giornata Serie D/B',dare:1,avere:'',pm:''},
-        {id:uid(),data:'2026-05-28',op:'Seconda parte Stipendi Giocatori',dare:'',avere:11.6,pm:''},
-        {id:uid(),data:'2026-05-28',op:'Seconde Rate El Aynaoui e Stulic',dare:10,avere:'',pm:''},
-        {id:uid(),data:'2026-05-28',op:'Bonus Presenze Prestito Doig',dare:1,avere:'',pm:''},
-        {id:uid(),data:'2026-06-14',op:'Premio 10° Posto Serie D/B',dare:24,avere:'',pm:''},
-      ]
-    }]
+    seasons:[]
   };
 }
 let S;
@@ -569,12 +497,22 @@ if(S.v<4){
   (S.rosa||[]).forEach(p=>{if(p.status==='grigio'){p.status='rosa';p.grigio=true;}});
   S.v=4;
 }
-(S.rosa||[]).forEach(p=>{if(p.grigio===undefined)p.grigio=false;if(p.img===undefined)p.img='';});
+/* migrazione v5: numero maglia, maglia numerata, capitano; le statistiche esistenti (senza stagione) sono della 2025/26 */
+if(S.v<5){
+  (S.rosa||[]).forEach(p=>{
+    if(p.numero===undefined)p.numero='';
+    if(p.magliaImg===undefined)p.magliaImg='';
+    if(p.capitano===undefined)p.capitano=false;
+  });
+  (S.stats||[]).forEach(s=>{if(!s.stagione)s.stagione='2025/26';});
+  S.v=5;
+}
+(S.rosa||[]).forEach(p=>{if(p.grigio===undefined)p.grigio=false;if(p.img===undefined)p.img='';if(p.numero===undefined)p.numero='';if(p.magliaImg===undefined)p.magliaImg='';if(p.capitano===undefined)p.capitano=false;});
 if(!S.seasons)S.seasons=[]; if(!S.mercato)S.mercato=[]; if(!S.clausole)S.clausole=[];
 if(!S.palmares)S.palmares=[]; if(!S.trofei)S.trofei=[]; if(!S.kits)S.kits=['','',''];
 if(S.logo===undefined)S.logo='';
 S.seasons.forEach(se=>{if(!se.kits)se.kits=['','',''];});
-(S.stats||[]).forEach(s=>{if(s.ruolo===undefined)s.ruolo='';});
+(S.stats||[]).forEach(s=>{if(s.ruolo===undefined)s.ruolo='';if(!s.stagione)s.stagione=S.season||'2025/26';});
 function save(){
   try{localStorage.setItem(LS_KEY,JSON.stringify(S));}
   catch(e){alert('Attenzione: spazio locale esaurito (le immagini pesano). L\u2019ultima modifica potrebbe non essere salvata: rimuovi qualche immagine o riducile, poi riprova. Esporta un backup per sicurezza.');}
@@ -665,14 +603,21 @@ const SILH="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox
 function avatar(src,size){
   return el('img',{class:'avatar',src:src||SILH,alt:'',style:size?`width:${size}px;height:${size}px`:''});
 }
+function avatarWithNumber(img,numero,size){
+  const w=el('div',{class:'avwrap',style:size?`width:${size}px;height:${size}px`:''});
+  w.append(avatar(img,size));
+  if(numero)w.append(el('span',{class:'numbadge'},String(numero)));
+  return w;
+}
 function fmAvatar(img,squadra,size){return avatar(img,size);}
 function photoOf(nome){
   const nm=String(nome||'').toLowerCase();
   const p=S.rosa.find(p=>(p.nome||'').toLowerCase()===nm);
-  return p?{img:p.img,squadra:p.squadra}:{img:'',squadra:''};
+  return p?{img:p.img,squadra:p.squadra,numero:p.numero}:{img:'',squadra:'',numero:''};
 }
 function statusTags(p){
   const tags=[];
+  if(p.capitano)tags.push(el('span',{class:'st cap',title:'Capitano'},'C'));
   if(p.u21)tags.push(el('span',{class:'st u21'},'U21'));
   if(p.grigio)tags.push(el('span',{class:'st gr',title:'Grigio: resta in rosa e nei calcoli, rimborsabile (art. 43)'},'GRIGIO'));
   if(p.status==='comp')tags.push(el('span',{class:'st cp',title:'Comproprietà (in rosa)'},'CP'));
@@ -724,8 +669,8 @@ function renderRosa(){
       if(p.squadra)t2.append(teamBadge(p.squadra));
       t2.append(el('span',{},p.squadra||'—'));
       const isOut=OUT_ST.includes(p.status);
-      panel.append(el('button',{class:'item'+(isOut?' out':''),onclick:()=>playerSheet(p)},
-        badges,fmAvatar(p.img,p.squadra),el('div',{class:'mid'},t1,t2),
+      panel.append(el('button',{class:'item'+(isOut?' out':'')+(p.grigio?' isgrigio':''),onclick:()=>playerDetailSheet(p)},
+        badges,avatarWithNumber(p.img,p.numero),el('div',{class:'mid'},t1,t2),
         el('div',{class:'right'},
           el('div',{class:'r1 num'},fmt(num(p.valore))),
           el('div',{class:'r2 num'},'stip. '+fmt(num(p.stip))+(isOut?' (escluso)':'')))));
@@ -734,11 +679,13 @@ function renderRosa(){
   });
   renderKits();
 }
-function playerSheet(p){
+function playerEditSheet(p){
   const isNew=!S.rosa.includes(p);
   openSheet(body=>{
-    body.append(el('h3',{},isNew?'Nuovo giocatore':(p.nome||'Giocatore')));
-    const iNome=tin(p.nome), iSq=tin(p.squadra);
+    body.append(el('h3',{},isNew?'Nuovo giocatore':'Modifica · '+(p.nome||'Giocatore')));
+    const iNome=tin(p.nome), iSq=tin(p.squadra), iNum=tin(p.numero,'text',null,{placeholder:'es. 9',maxlength:'3'});
+    const numErr=el('p',{class:'mini',style:'color:var(--neg);display:none'});
+    iNum.addEventListener('input',()=>{numErr.style.display='none';});
     const opts=[['','—'],...RUOLI];
     const sR1=tsel(opts,p.r1), sR2=tsel(opts,p.r2), sR3=tsel(opts,p.r3);
     const sSt=tsel(STATUS,p.status);
@@ -746,6 +693,7 @@ function playerSheet(p){
     const iRa=tin(p.rata1,'number','0.05'), iRb=tin(p.rata2,'number','0.1');
     const u=toggle('Under 21',p.u21);
     const g=toggle('Grigio (fuori dalla Serie A reale)',p.grigio);
+    const cap=toggle('Capitano',p.capitano);
     const auto=el('button',{class:'autolink',onclick:()=>{iStp.value=stipAuto(iVal.value);iRa.value=rata1Auto(iStp.value);iRb.value=rata2Auto(iStp.value);}},'Calcola 10% del valore + rate');
     /* niente auto-ricalcolo aggressivo: se modifichi lo stipendio, le rate inserite a mano NON vengono toccate; si riempiono da sole solo se vuote */
     iStp.addEventListener('input',()=>{
@@ -755,18 +703,28 @@ function playerSheet(p){
     /* foto giocatore */
     let tmpImg=p.img||'';
     const av=avatar(tmpImg,72); av.style.cursor='pointer'; av.title='Tocca per caricare la foto';
-    const avWrap=el('div',{style:'display:flex;align-items:center;gap:12px;margin-bottom:12px'});
     const avBtns=el('div',{},
       el('button',{class:'autolink',onclick:()=>pickImage(240,url=>{tmpImg=url;av.src=url;})},'Carica foto'),
       el('div',{},el('button',{class:'autolink',style:'color:var(--neg)',onclick:()=>{tmpImg='';av.src=SILH;}},'Rimuovi')));
     av.addEventListener('click',()=>pickImage(240,url=>{tmpImg=url;av.src=url;}));
-    avWrap.append(av,avBtns);
+    const avWrap=el('div',{style:'display:flex;align-items:center;gap:12px;margin-bottom:12px'},av,avBtns);
+    /* maglia numerata: visibile solo nella scheda giocatore, non in elenco */
+    let tmpMaglia=p.magliaImg||'';
+    const magBox=el('div',{class:'kitbox',style:'width:64px;aspect-ratio:auto;height:76px'});
+    const magRefresh=()=>{magBox.innerHTML='';
+      if(tmpMaglia)magBox.append(el('img',{src:tmpMaglia,alt:'Maglia'}));
+      else magBox.innerHTML=JERSEY_SVG;
+    };
+    magBox.addEventListener('click',()=>pickImage(500,url=>{tmpMaglia=url;magRefresh();}));
+    magRefresh();
+    const magCol=el('div',{},magBox,el('button',{class:'autolink',style:'color:var(--neg);margin-top:4px',onclick:()=>{tmpMaglia='';magRefresh();}},'Rimuovi'));
     body.append(
       avWrap,
       fld('Nome',iNome),
       el('div',{class:'frow'},fld('Squadra reale',iSq),fld('Status',sSt)),
       el('div',{class:'frow'},fld('Ruolo 1',sR1),fld('Ruolo 2',sR2),fld('Ruolo 3',sR3)),
-      el('div',{class:'frow'},el('div',{class:'f',style:'flex:1'},u.node),el('div',{class:'f',style:'flex:1'},g.node)),
+      el('div',{class:'frow'},fld('Numero di maglia',iNum,numErr),fld('Maglia numerata (solo qui)',magCol)),
+      el('div',{class:'frow'},el('div',{class:'f',style:'flex:1'},u.node),el('div',{class:'f',style:'flex:1'},g.node),el('div',{class:'f',style:'flex:1'},cap.node)),
       el('div',{class:'frow',style:'margin-top:12px'},fld('Valore',iVal),fld('Stipendio',iStp,auto)),
       el('div',{class:'frow'},
         fld('1ª rata (31/12)',iRa,el('p',{class:'mini'},'metà per eccesso · passo 0,05')),
@@ -774,10 +732,84 @@ function playerSheet(p){
       el('p',{class:'mini'},'Con status "Comproprietà (fuori)" o "Prestito (fuori)" stipendio e rate restano visibili ma non entrano nei totali né nelle proiezioni.')
     );
     body.append(actions(()=>{
-      Object.assign(p,{nome:iNome.value,squadra:iSq.value,r1:sR1.value,r2:sR2.value,r3:sR3.value,status:sSt.value,u21:u.cb.checked,grigio:g.cb.checked,img:tmpImg,valore:iVal.value,stip:iStp.value,rata1:iRa.value,rata2:iRb.value});
+      const numVal=(iNum.value||'').trim();
+      if(numVal){
+        const dup=S.rosa.find(x=>x!==p&&!OUT_ST.includes(x.status)&&String(x.numero||'').trim()===numVal);
+        if(dup){
+          numErr.textContent='Numero già assegnato a '+(dup.nome||'un altro giocatore')+'. Scegline un altro.';
+          numErr.style.display='block';
+          return;
+        }
+      }
+      Object.assign(p,{nome:iNome.value,squadra:iSq.value,numero:numVal,r1:sR1.value,r2:sR2.value,r3:sR3.value,status:sSt.value,u21:u.cb.checked,grigio:g.cb.checked,capitano:cap.cb.checked,img:tmpImg,magliaImg:tmpMaglia,valore:iVal.value,stip:iStp.value,rata1:iRa.value,rata2:iRb.value});
+      if(cap.cb.checked)S.rosa.forEach(x=>{if(x!==p)x.capitano=false;});
       if(isNew)S.rosa.push(p);
       save();closeSheet();renderAll();
     }, isNew?null:()=>{if(confirm('Eliminare '+(p.nome||'giocatore')+' dalla rosa?')){S.rosa=S.rosa.filter(x=>x.id!==p.id);save();closeSheet();renderAll();}}));
+  });
+}
+/* vista di dettaglio: info, statistiche per stagione, tasto Modifica */
+function playerSeasonStats(nome){
+  const nm=String(nome||'').toLowerCase();
+  const rows=S.stats.filter(s=>(s.nome||'').toLowerCase()===nm);
+  const seasons={};
+  rows.forEach(s=>{
+    const key=s.stagione||'—';
+    if(!seasons[key])seasons[key]={p:0,g:0,a:0};
+    seasons[key].p+=num(s.p);seasons[key].g+=num(s.g);seasons[key].a+=num(s.a);
+  });
+  return Object.entries(seasons).sort((a,b)=>b[0].localeCompare(a[0]));
+}
+function playerDetailSheet(p){
+  openSheet(body=>{
+    const head=el('div',{style:'display:flex;gap:14px;align-items:flex-start;margin-bottom:12px'});
+    head.append(avatarWithNumber(p.img,p.numero,64));
+    const info=el('div',{style:'flex:1;min-width:0'});
+    info.append(el('h3',{style:'margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap'},p.nome||'Giocatore',...statusTags(p)));
+    const badges=el('div',{style:'display:flex;gap:5px;margin-bottom:6px'});
+    [p.r1,p.r2,p.r3].filter(Boolean).forEach(r=>badges.append(el('span',{class:'rb '+(REPARTO[r]||'x')},r)));
+    if(!p.r1)badges.append(el('span',{class:'rb x'},'—'));
+    info.append(badges);
+    const teamRow=el('div',{style:'display:flex;align-items:center;gap:6px;color:var(--mut);font-size:.86rem'});
+    if(p.squadra)teamRow.append(teamBadge(p.squadra));
+    teamRow.append(el('span',{},p.squadra||'Nessuna squadra reale'));
+    info.append(teamRow);
+    info.append(el('div',{class:'mini',style:'margin-top:4px'},'Status: '+(STATUS_LBL[p.status]||'In rosa')));
+    head.append(info);
+    body.append(head);
+
+    const isOut=OUT_ST.includes(p.status);
+    const grid=el('div',{class:'strip',style:'padding-bottom:6px'});
+    grid.append(
+      kpi('Valore',fmt(num(p.valore))),
+      kpi('Stipendio',fmt(num(p.stip))+(isOut?' (escl.)':'')),
+      kpi('1ª rata',fmt(num(p.rata1),2)),
+      kpi('2ª rata',fmt(num(p.rata2)))
+    );
+    body.append(grid);
+
+    if(p.magliaImg){
+      body.append(el('div',{class:'panel',style:'margin-top:4px'},
+        el('div',{class:'sect'},'Maglia numerata'),
+        el('div',{style:'display:grid;place-items:center;padding:16px'},
+          el('img',{src:p.magliaImg,alt:'Maglia',style:'max-width:140px;max-height:170px;object-fit:contain'}))));
+    }
+
+    const seas=playerSeasonStats(p.nome);
+    const sp=el('div',{class:'panel',style:'margin-top:4px'});
+    sp.append(el('div',{class:'sect'},'Statistiche per stagione'));
+    if(!seas.length)sp.append(el('div',{class:'empty'},'Nessuna statistica registrata per questo giocatore.'));
+    else{
+      sp.append(el('div',{class:'srow srhead'},el('span',{class:'sr-n'},'Stagione'),el('span',{class:'sr-v'},'P'),el('span',{class:'sr-v'},'G'),el('span',{class:'sr-v'},'A')));
+      let tp=0,tg=0,ta=0;
+      seas.forEach(([st,v])=>{tp+=v.p;tg+=v.g;ta+=v.a;
+        sp.append(el('div',{class:'srow'},el('span',{class:'sr-n'},st),el('span',{class:'sr-v num'},String(v.p)),el('span',{class:'sr-v num'},String(v.g)),el('span',{class:'sr-v num'},String(v.a))));
+      });
+      sp.append(el('div',{class:'srow srtot'},el('span',{class:'sr-n'},'Totale carriera'),el('span',{class:'sr-v num'},String(tp)),el('span',{class:'sr-v num'},String(tg)),el('span',{class:'sr-v num'},String(ta))));
+    }
+    body.append(sp);
+
+    body.append(el('div',{class:'sheet-actions'},el('button',{class:'btn pri',onclick:()=>playerEditSheet(p)},'✎ Modifica')));
   });
 }
 /* divise correnti */
@@ -983,7 +1015,14 @@ function mktSheet(m){
 }
 
 /* ---------- STATS ---------- */
-let hideGone=false,quickMode=false,statFilter='all',statSort={key:'p',dir:-1},statsSub='gioc';
+let hideGone=false,quickMode=false,statFilter='all',statSort={key:'p',dir:-1},statsSub='gioc',statsSeason=null;
+function allSeasonsList(){
+  const set=new Set();
+  if(S.season)set.add(S.season);
+  S.stats.forEach(s=>{if(s.stagione)set.add(s.stagione);});
+  S.seasons.forEach(se=>{if(se.name)set.add(se.name);});
+  return [...set].sort((a,b)=>b.localeCompare(a));
+}
 function roleOf(s){
   if(s.ruolo)return s.ruolo;
   const nm=(s.nome||'').toLowerCase();
@@ -995,14 +1034,25 @@ function statVal(s,key){
   if(key==='ga')return num(s.g)+num(s.a);
   return 0;
 }
+const ALL_SEASONS='__ALL__';
 function renderStats(){
+  const allSeas=allSeasonsList();
+  if(!statsSeason)statsSeason=S.season||allSeas[0]||'';
+  if(statsSeason!==ALL_SEASONS&&allSeas.length&&!allSeas.includes(statsSeason))statsSeason=allSeas[0];
+  if(statsSeason===ALL_SEASONS)quickMode=false;
+
+  /* stagione in vista: Totale + ogni stagione con dati */
+  const sc=$('#statSeasonChips'); sc.innerHTML='';
+  const seasChips=[[ALL_SEASONS,'Totale'],...allSeas.map(se=>[se,se])];
+  seasChips.forEach(([val,lbl])=>sc.append(el('button',{class:'fchip'+(statsSeason===val?' on':''),onclick:()=>{statsSeason=val;renderStats();}},lbl)));
+
   /* chips filtri + azioni */
   const ch=$('#statChips'); ch.innerHTML='';
   [['all','Tutti'],['P','P'],['D','D'],['C','C'],['A','A']].forEach(([v,l])=>{
     ch.append(el('button',{class:'fchip'+(statFilter===v?' on':''),onclick:()=>{statFilter=v;renderStats();}},l));
   });
   ch.append(el('button',{class:'fchip'+(hideGone?' on':''),onclick:()=>{hideGone=!hideGone;renderStats();}},hideGone?'Ex nascosti':'Nascondi ex'));
-  ch.append(el('button',{class:'fchip gold'+(quickMode?' on':''),title:'Modalità inserimento rapido',onclick:()=>{quickMode=!quickMode;renderStats();}},'⚡ Rapido'));
+  if(statsSeason!==ALL_SEASONS)ch.append(el('button',{class:'fchip gold'+(quickMode?' on':''),title:'Modalità inserimento rapido',onclick:()=>{quickMode=!quickMode;renderStats();}},'⚡ Rapido'));
   ch.append(el('button',{class:'fchip',onclick:syncStats},'Sync rosa'));
   $('#quickHint').style.display=quickMode?'block':'none';
 
@@ -1018,7 +1068,19 @@ function renderStats(){
   head.append(sortBtn('p','P','lb-col'),sortBtn('g','G','lb-col'),sortBtn('a','A','lb-col'),sortBtn('ga','G+A','lb-col'));
 
   const list=$('#statsList'); list.innerHTML='';
-  let rows=[...S.stats];
+  let rows;
+  if(statsSeason===ALL_SEASONS){
+    const map={};
+    S.stats.forEach(s=>{
+      const key=(s.nome||'').toLowerCase(); if(!key)return;
+      if(!map[key])map[key]={nome:s.nome,ruolo:s.ruolo||'',p:0,g:0,a:0};
+      map[key].p+=num(s.p);map[key].g+=num(s.g);map[key].a+=num(s.a);
+      if(!map[key].ruolo&&s.ruolo)map[key].ruolo=s.ruolo;
+    });
+    rows=Object.values(map).map(r=>({...r,gone:!S.rosa.some(p=>(p.nome||'').toLowerCase()===r.nome.toLowerCase())}));
+  }else{
+    rows=S.stats.filter(s=>(s.stagione||S.season)===statsSeason);
+  }
   if(hideGone)rows=rows.filter(s=>!s.gone);
   if(statFilter!=='all')rows=rows.filter(s=>REPARTO[roleOf(s)]===statFilter);
   rows.sort((a,b)=>{
@@ -1040,39 +1102,44 @@ function renderStats(){
   rows.forEach((s,i)=>{
     const r=roleOf(s);
     const ph=photoOf(s.nome);
-    const row=el('button',{class:'lb-row',onclick:()=>{if(!quickMode)statSheet(s);}},
+    const onRowClick=statsSeason===ALL_SEASONS
+      ? ()=>{const rp=S.rosa.find(p=>(p.nome||'').toLowerCase()===(s.nome||'').toLowerCase()); if(rp)playerDetailSheet(rp);}
+      : ()=>{if(!quickMode)statSheet(s);};
+    const row=el('button',{class:'lb-row',onclick:onRowClick},
       el('span',{class:'lb-rank num'},String(i+1)),
-      fmAvatar(ph.img,ph.squadra,28),
+      avatarWithNumber(ph.img,ph.numero,28),
       el('span',{class:'nm',style:'margin-left:8px'},el('span',{class:s.gone?'gone':''},s.nome||'—')),
       el('span',{class:'lb-rcol'},r?el('span',{class:'rb '+(REPARTO[r]||'x'),style:'min-width:30px'},r):el('span',{class:'rb x',style:'min-width:30px'},'—')),
       qCell(s,'p',num(s.p)),qCell(s,'g',num(s.g)),qCell(s,'a',num(s.a)),qCell(s,null,num(s.g)+num(s.a),true));
     list.append(row);
   });
-  if(!rows.length)list.append(el('div',{class:'empty'},'Nessun giocatore con questi filtri.'));
+  if(!rows.length)list.append(el('div',{class:'empty'},'Nessun giocatore con questi filtri'+(statsSeason===ALL_SEASONS?' nel totale.':(' per la stagione '+statsSeason+'.'))));
 }
 function syncStats(){
   let n=0;
   S.rosa.forEach(p=>{
     if(!p.nome)return;
-    const s=S.stats.find(s=>(s.nome||'').toLowerCase()===p.nome.toLowerCase());
-    if(!s){S.stats.push({id:uid(),nome:p.nome,p:0,g:0,a:0,gone:false,ruolo:p.r1});n++;}
+    const s=S.stats.find(s=>(s.nome||'').toLowerCase()===p.nome.toLowerCase()&&(s.stagione||S.season)===S.season);
+    if(!s){S.stats.push({id:uid(),nome:p.nome,p:0,g:0,a:0,gone:false,ruolo:p.r1,stagione:S.season});n++;}
     else if(!s.ruolo)s.ruolo=p.r1;
   });
-  save();renderStats();
-  alert(n+' giocatori aggiunti dalla rosa alle statistiche.');
+  save();statsSeason=S.season;renderStats();
+  alert(n+' giocatori aggiunti dalla rosa alle statistiche della stagione '+S.season+'.');
 }
 function statSheet(s){
   const isNew=!S.stats.includes(s);
   openSheet(body=>{
     body.append(el('h3',{},isNew?'Nuovo giocatore':(s.nome||'Statistiche')));
     const iN=tin(s.nome),iP=tin(s.p,'number','1'),iG=tin(s.g,'number','1'),iA=tin(s.a,'number','1');
+    const iSt=tin(s.stagione||(statsSeason!==ALL_SEASONS?statsSeason:S.season),'text',null,{placeholder:'es. 2026/27'});
     const sR=tsel([['','— (da rosa)'],...RUOLI],s.ruolo||'');
     const t=toggle('Non più in rosa',s.gone);
     body.append(
-      el('div',{class:'frow'},fld('Giocatore',iN),fld('Ruolo',sR)),
-      el('div',{class:'frow'},fld('Presenze',iP),fld('Gol',iG),fld('Assist',iA)), t.node);
+      el('div',{class:'frow'},fld('Giocatore',iN),fld('Stagione',iSt)),
+      el('div',{class:'frow'},fld('Ruolo',sR),fld('Presenze',iP)),
+      el('div',{class:'frow'},fld('Gol',iG),fld('Assist',iA)), t.node);
     body.append(actions(()=>{
-      Object.assign(s,{nome:iN.value,ruolo:sR.value,p:iP.value,g:iG.value,a:iA.value,gone:t.cb.checked});
+      Object.assign(s,{nome:iN.value,stagione:iSt.value,ruolo:sR.value,p:iP.value,g:iG.value,a:iA.value,gone:t.cb.checked});
       if(isNew)S.stats.push(s);
       save();closeSheet();renderAll();
     }, isNew?null:()=>{if(confirm('Eliminare la riga di '+(s.nome||'questo giocatore')+'?')){S.stats=S.stats.filter(x=>x.id!==s.id);save();closeSheet();renderAll();}}));
@@ -1253,7 +1320,7 @@ function renderTop(){
   $('#topBudget').textContent=fmt(r2v(c.saldo),2);
   $('#topBudget').style.color=c.saldo<0?'var(--neg)':'var(--pos)';
   $('#topName').textContent=S.club||'La Mia Società';
-  $('#topSeason').textContent='Stagione '+(S.season||'');
+  $('#topSeason').textContent=S.season?('Stagione '+S.season):'Tocca lo stemma per iniziare';
   const cr=$('#crest'); cr.innerHTML='';
   cr.classList.toggle('haslogo',!!S.logo);
   if(S.logo)cr.append(el('img',{src:S.logo,alt:'logo'}));
@@ -1261,8 +1328,32 @@ function renderTop(){
   const wm=$('#wmark');
   if(wm){if(S.logo){wm.src=S.logo;wm.style.display='block';}else{wm.removeAttribute('src');wm.style.display='none';}}
 }
+function renderOnboarding(){
+  const box=$('#onboard'); if(!box)return;
+  const empty=S.rosa.length===0 && S.ops.length===0;
+  if(!empty){box.style.display='none';box.innerHTML='';return;}
+  box.style.display='block';
+  box.innerHTML='';
+  const w=el('div',{class:'welcome'});
+  w.append(
+    el('h3',{},'👋 Benvenuto in FO Manager'),
+    el('p',{},'Gestisci rosa, bilancio, mercato, statistiche e palmares della tua Società di fantacalcio manageriale — tutto resta salvato solo sul tuo dispositivo, nessun account.'),
+    el('ol',{},
+      el('li',{},el('b',{},'Imposta la Società'),' — tocca lo stemma in alto per nome e stagione.'),
+      el('li',{},el('b',{},'Aggiungi i giocatori'),' — usa il tasto ',el('b',{},'+'),' qui sotto.'),
+      el('li',{},el('b',{},'Registra i movimenti'),' — nella scheda Bilancio, per tenere sotto controllo il budget.'),
+      el('li',{},'Hai già un backup? Importalo da ',el('b',{},'Altro → Importa backup'),'.')
+    ),
+    el('div',{class:'wbtns'},
+      el('button',{class:'btn pri',onclick:clubSheet},'Imposta Società'),
+      el('button',{class:'btn',onclick:()=>$('#fileImport').click()},'Importa backup')
+    )
+  );
+  box.append(w);
+}
 function renderAll(){
   renderTop();
+  renderOnboarding();
   renderRosa();renderBilancio();renderMercato();renderStats();renderPalmares();renderStorico();
   updFab();
 }
@@ -1284,10 +1375,10 @@ document.querySelectorAll('#statsSeg button').forEach(b=>b.addEventListener('cli
   $('#sub-palm').style.display=statsSub==='palm'?'block':'none';
 }));
 $('#fab').addEventListener('click',()=>{
-  if(page==='rosa')playerSheet({id:uid(),nome:'',r1:'',r2:'',r3:'',u21:false,squadra:'',valore:'',stip:'',rata1:'',rata2:'',status:'rosa'});
+  if(page==='rosa')playerEditSheet({id:uid(),nome:'',r1:'',r2:'',r3:'',u21:false,grigio:false,capitano:false,numero:'',img:'',magliaImg:'',squadra:'',valore:'',stip:'',rata1:'',rata2:'',status:'rosa'});
   if(page==='bilancio')opSheet({id:uid(),data:new Date().toISOString().slice(0,10),op:'',dare:'',avere:'',pm:''},S.ops);
   if(page==='mercato')mktSheet({id:uid(),nome:'',squadra:'',ruoli:'',vm:'',stip:'',rata1:'',rata2:'',prim:false});
-  if(page==='stats'&&statsSub==='gioc')statSheet({id:uid(),nome:'',ruolo:'',p:'',g:'',a:'',gone:false});
+  if(page==='stats'&&statsSub==='gioc')statSheet({id:uid(),nome:'',ruolo:'',p:'',g:'',a:'',gone:false,stagione:(statsSeason&&statsSeason!==ALL_SEASONS)?statsSeason:(S.season||allSeasonsList()[0]||'')});
   if(page==='stats'&&statsSub==='palm')palmSheet({id:uid(),stagione:S.season||'',comp:'campionato',dett:'',piazz:'',esito:''});
 });
 $('#addTrofeo').addEventListener('click',()=>trofSheet({id:uid(),titolo:'',anno:'',desc:'',img:''}));
@@ -1346,10 +1437,17 @@ $('#fileImport').addEventListener('change',e=>{
     S=d;
     if(!S.v||S.v<3){S.rosa.forEach(p=>{if(p.status==='prestito')p.status='prestout';if(p.status==='comp')p.status='compout';});S.v=3;}
     if(S.v<4){S.rosa.forEach(p=>{if(p.status==='grigio'){p.status='rosa';p.grigio=true;}});S.v=4;}
-    S.rosa.forEach(p=>{if(p.grigio===undefined)p.grigio=false;if(p.img===undefined)p.img='';});
+    if(S.v<5){
+      S.rosa.forEach(p=>{if(p.numero===undefined)p.numero='';if(p.magliaImg===undefined)p.magliaImg='';if(p.capitano===undefined)p.capitano=false;});
+      (S.stats||[]).forEach(s=>{if(!s.stagione)s.stagione='2025/26';});
+      S.v=5;
+    }
+    S.rosa.forEach(p=>{if(p.grigio===undefined)p.grigio=false;if(p.img===undefined)p.img='';if(p.numero===undefined)p.numero='';if(p.magliaImg===undefined)p.magliaImg='';if(p.capitano===undefined)p.capitano=false;});
     if(!S.seasons)S.seasons=[];if(!S.mercato)S.mercato=[];if(!S.clausole)S.clausole=[];
     if(!S.palmares)S.palmares=[];if(!S.trofei)S.trofei=[];if(!S.kits)S.kits=['','',''];if(S.logo===undefined)S.logo='';
     S.seasons.forEach(se=>{if(!se.kits)se.kits=['','',''];});
+    (S.stats||[]).forEach(s=>{if(s.ruolo===undefined)s.ruolo='';if(!s.stagione)s.stagione=S.season||'2025/26';});
+    statsSeason=S.season||null;
     save();renderAll();alert('Backup importato.');
   }catch(err){alert('File non valido: serve un backup JSON esportato da FO Manager.');}};
   rd.readAsText(f);e.target.value='';
