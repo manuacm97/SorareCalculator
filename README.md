@@ -56,7 +56,7 @@ esempio_dati_FantaOrgoglio.json      → backup di esempio, opzionale, da import
 - Regole di calcolo implementate: stipendio = 10% del valore (arrotondato per eccesso a 0,1), 1ª rata = metà per eccesso a passo 0,05, 2ª rata = metà per difetto a passo 0,1.
 - Le statistiche sono etichettate per stagione (`stagione`): i dati importati da versioni precedenti dell'app, prive di questo campo, vengono automaticamente assegnati alla stagione 2025/26.
 - Ogni giocatore ha un valore di acquisto (quello che conta per stipendio, budget e limiti di rosa) e un valore attuale, puramente indicativo, che non entra in nessun calcolo — serve solo per colpo d'occhio su come sta andando il cartellino (colorato in elenco: verde su, rosso giù). Importando dati di versioni precedenti, il valore attuale parte uguale a quello di acquisto.
-- Le bandiere delle nazionalità sono SVG vettoriali fedeli (non emoji), adattate dal set open source [flag-icons](https://github.com/lipis/flag-icons) di lipis (licenza MIT); per restare leggero, il file semplifica lo stemma araldico delle bandiere più elaborate (es. Serbia, Messico, Spagna) mantenendo colori e proporzioni corrette — a quella dimensione lo stemma non si leggerebbe comunque.
+- Le bandiere delle nazionalità sono SVG vettoriali fedeli (non emoji), adattate dal set open source [flag-icons](https://github.com/lipis/flag-icons) di lipis (licenza MIT); per restare leggero, il file semplifica lo stemma araldico delle 15 bandiere più elaborate (es. Messico, Spagna, Bolivia), mantenendo però colori, proporzioni e — dove è l'elemento che rende la bandiera riconoscibile, come lo scacchiere della Croazia — anche quel dettaglio.
 
 ## Licenza
 
