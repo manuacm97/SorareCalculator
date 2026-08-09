@@ -1,5 +1,5 @@
 {
-  "v": 5,
+  "v": 7,
   "club": "La Mia Società",
   "season": "2026/27",
   "saldoIniziale": 30.9,
@@ -27,7 +27,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 8.2
     },
     {
       "id": "xgltzc4",
@@ -46,7 +48,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 1.5
     },
     {
       "id": "2gls1b0",
@@ -65,7 +69,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 0
     },
     {
       "id": "hemz2wr",
@@ -84,7 +90,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 7
     },
     {
       "id": "kkso8j8",
@@ -103,7 +111,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 6
     },
     {
       "id": "bevgj3a",
@@ -122,7 +132,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 5.8
     },
     {
       "id": "l0s59ym",
@@ -141,7 +153,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 22.7
     },
     {
       "id": "x26yz5y",
@@ -160,7 +174,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 24
     },
     {
       "id": "ddsh9us",
@@ -179,7 +195,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 6.8
     },
     {
       "id": "btga2jp",
@@ -198,7 +216,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 5
     },
     {
       "id": "avoksea",
@@ -217,7 +237,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 4.1
     },
     {
       "id": "u6pjfpr",
@@ -236,7 +258,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 1.8
     },
     {
       "id": "xfkekvx",
@@ -255,7 +279,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 4
     },
     {
       "id": "oababs9",
@@ -274,7 +300,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 4.5
     },
     {
       "id": "nn6o6md",
@@ -293,7 +321,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 4.8
     },
     {
       "id": "2wvqbjo",
@@ -312,7 +342,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 12
     },
     {
       "id": "yapo2rz",
@@ -331,7 +363,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 41.4
     },
     {
       "id": "b6dzbar",
@@ -350,7 +384,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 7
     },
     {
       "id": "gtdcn9r",
@@ -369,7 +405,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 4
     },
     {
       "id": "iv6rqju",
@@ -388,7 +426,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 70
     },
     {
       "id": "cbabald",
@@ -407,7 +447,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 1
     },
     {
       "id": "xedt06o",
@@ -426,7 +468,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 2.5
     },
     {
       "id": "qz45wtr",
@@ -445,7 +489,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 1
     },
     {
       "id": "pvqiq8u",
@@ -464,7 +510,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 1.5
     },
     {
       "id": "k7au81c",
@@ -483,7 +531,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 7.7
     },
     {
       "id": "vxx4fq7",
@@ -502,7 +552,9 @@
       "status": "rosa",
       "numero": "",
       "magliaImg": "",
-      "capitano": false
+      "capitano": false,
+      "nazionalita": "",
+      "valoreAttuale": 7
     }
   ],
   "ops": [

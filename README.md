@@ -6,7 +6,7 @@ L'app parte **completamente vuota**: nessun dato precaricato, pronta per la tua 
 
 ## Funzionalità
 
-- **Rosa** — giocatori per reparto con badge ruolo, foto profilo, numero di maglia univoco (l'app blocca i duplicati), tag di stato (Capitano, U21, Grigio, Comproprietà, Prestito, in rosa o fuori — con ingrigimento visivo per i giocatori "Grigio"), contatori dei limiti regolamentari con avvisi, divise della stagione.
+- **Rosa** — giocatori per reparto con badge ruolo, foto profilo, numero di maglia univoco (l'app blocca i duplicati), bandiera della nazionalità, tag di stato (Capitano, U21, Grigio, Comproprietà, Prestito, in rosa o fuori — con ingrigimento visivo per i giocatori "Grigio"), contatori dei limiti regolamentari con avvisi, divise della stagione. In elenco vedi il **valore attuale** di ciascun giocatore (bianco se invariato, verde se cresciuto, rosso se calato rispetto all'acquisto) — è puramente indicativo: per stipendio, budget e limiti di rosa conta sempre il valore di acquisto.
 - **Scheda giocatore** — vista di dettaglio con ruolo, squadra, cartellino, stipendio e rate, maglia numerata caricabile (visibile solo qui) e statistiche suddivise per stagione; il tasto "Modifica" apre la scheda di modifica completa.
 - **Bilancio** — feed dei movimenti, saldo e proiezioni a metà e fine stagione (verdi se positive, rosse se negative), dettaglio stipendi e rate per giocatore, clausole e bonus, calcolatore plus/minus con ammortamento per stagioni di permanenza.
 - **Mercato** — lista provvisoria con proiezione del budget dopo gli acquisti e controlli sui posti in rosa.
@@ -15,6 +15,10 @@ L'app parte **completamente vuota**: nessun dato precaricato, pronta per la tua 
 - **Storico** — stagioni archiviate con registro operazioni, divise e note.
 - **Regolamento** — articoli ricercabili, sempre a portata di tap.
 - **Logo società** — visibile in ogni pagina e come watermark; PNG con trasparenza supportati.
+
+## Aspetto
+
+L'app ha due stili intercambiabili al volo, come un tema chiaro/scuro: **BetHub** (scuro, verde acqua, in stile con le altre app della stessa famiglia) e **Kickest** (chiaro, verde foresta + lime, titoli in un font display bold). Si cambia dalla pagina Altro → Aspetto; la scelta resta salvata sul dispositivo e non entra nel backup JSON della Società (è una preferenza di visualizzazione, non un dato della rosa). Al primo avvio l'app propone lo stile in base al tema chiaro/scuro del sistema.
 
 ## Come si usa
 
@@ -51,6 +55,8 @@ esempio_dati_FantaOrgoglio.json      → backup di esempio, opzionale, da import
 - I colori dei mini-loghi delle squadre (Serie A/B/C) sono in una mappa interna, modificabile cercando `const TEAMS` in `index.html`.
 - Regole di calcolo implementate: stipendio = 10% del valore (arrotondato per eccesso a 0,1), 1ª rata = metà per eccesso a passo 0,05, 2ª rata = metà per difetto a passo 0,1.
 - Le statistiche sono etichettate per stagione (`stagione`): i dati importati da versioni precedenti dell'app, prive di questo campo, vengono automaticamente assegnati alla stagione 2025/26.
+- Ogni giocatore ha un valore di acquisto (quello che conta per stipendio, budget e limiti di rosa) e un valore attuale, puramente indicativo, che non entra in nessun calcolo — serve solo per colpo d'occhio su come sta andando il cartellino (colorato in elenco: verde su, rosso giù). Importando dati di versioni precedenti, il valore attuale parte uguale a quello di acquisto.
+- Le bandiere delle nazionalità sono SVG vettoriali fedeli (non emoji), adattate dal set open source [flag-icons](https://github.com/lipis/flag-icons) di lipis (licenza MIT); per restare leggero, il file semplifica lo stemma araldico delle bandiere più elaborate (es. Serbia, Messico, Spagna) mantenendo colori e proporzioni corrette — a quella dimensione lo stemma non si leggerebbe comunque.
 
 ## Licenza
 
