@@ -221,7 +221,7 @@ body.theme-bethub .trof .timg{width:100%;aspect-ratio:1/1;object-fit:cover;displ
 body.theme-bethub .trof .tt{padding:8px 10px}
 body.theme-bethub .trof .tt .a{font-weight:600;font-size:.84rem}
 body.theme-bethub .trof .tt .b{font-size:.7rem;color:var(--mut);margin-top:2px;line-height:1.4;font-weight:400}
-@media(min-width:700px){html{font-size:15px}}
+@media(min-width:960px){html{font-size:16px}body.theme-bethub main{max-width:840px;padding:20px 20px 0}body.theme-bethub #top{padding:15px 22px}body.theme-bethub #top .who .nm{font-size:1.08rem}body.theme-bethub .item{padding:13px 18px}body.theme-bethub .strip{gap:9px}body.theme-bethub .kpi{min-width:132px;padding:13px 16px}body.theme-bethub .kpi .l{font-size:.72rem}body.theme-bethub .kpi .v{font-size:1.3rem}body.theme-bethub .panel{margin-bottom:13px}body.theme-bethub .ptitle h2{font-size:1.35rem}body.theme-bethub .sect{padding:12px 17px 9px;font-size:.7rem}body.theme-bethub #rosaList{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start}body.theme-bethub #rosaList .panel{margin-bottom:0}}
 body.theme-kickest{
   --bg:#F1EFE6; --surf:#FFFFFF; --surf2:#F1EFE6; --surf3:#E7E3D6; --line:rgba(20,20,15,.1); --line2:rgba(20,20,15,.18);
   --txt:#15150F; --mut:#6E6C60; --dim:#9C9A8C;
@@ -434,7 +434,7 @@ body.theme-kickest .trof .timg{width:100%;aspect-ratio:1/1;object-fit:cover;disp
 body.theme-kickest .trof .tt{padding:9px 11px}
 body.theme-kickest .trof .tt .a{font-weight:800;font-size:.86rem}
 body.theme-kickest .trof .tt .b{font-size:.72rem;color:var(--mut);margin-top:2px;line-height:1.4;font-weight:500}
-@media(min-width:700px){html{font-size:15px}}</style>
+@media(min-width:960px){html{font-size:16px}body.theme-kickest main{max-width:860px;padding:20px 20px 0}body.theme-kickest #top{padding:15px 22px}body.theme-kickest #top .who .nm{font-size:1.1rem}body.theme-kickest .item{padding:13px 18px}body.theme-kickest .strip{gap:10px}body.theme-kickest .kpi{min-width:134px;padding:13px 16px}body.theme-kickest .kpi .l{font-size:.66rem}body.theme-kickest .kpi .v{font-size:1.42rem}body.theme-kickest .panel{margin-bottom:14px}body.theme-kickest .ptitle h2{font-size:1.4rem}body.theme-kickest .sect{padding:12px 17px}body.theme-kickest #rosaList{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}body.theme-kickest #rosaList .panel{margin-bottom:0}}</style>
 </head>
 <body class="theme-bethub">
 <script>
@@ -501,6 +501,46 @@ try{
       <div class="kpi" style="min-width:0"><div class="l">Plus / Minus</div><div class="v num" id="pmRisultato">—</div><div class="mini" id="pmDetail"></div></div>
       <p class="mini">Formula: vendita − (acquisto ÷ stagioni di permanenza). Con i rinnovi annuali il cartellino si "riammortizza" ogni stagione, quindi il costo residuo scende con gli anni: è di fatto un ammortamento lineare, la versione FO della plusvalenza reale. Con 1 stagione coincide con vendita − acquisto.</p>
     </div>
+  </div>
+  <div class="panel">
+    <div class="sect">Altri calcolatori</div>
+    <details class="art">
+      <summary>Rimborso comproprietà obbligata <span class="artag">Art. 38</span></summary>
+      <div class="body">
+        <div class="frow">
+          <div class="f"><label>Valore FO</label><input type="number" step="0.1" id="cpFo" inputmode="decimal"></div>
+          <div class="f"><label>Valore in rosa</label><input type="number" step="0.1" id="cpRosa" inputmode="decimal"></div>
+        </div>
+        <div class="kpi" style="min-width:0"><div class="l">Rimborso</div><div class="v num" id="cpRisultato">—</div></div>
+        <p class="mini">Formula: (0,6 × valore FO + 0,4 × valore in rosa) ÷ 2.</p>
+      </div>
+    </details>
+    <details class="art">
+      <summary>Rimborso giocatore grigio in comproprietà</summary>
+      <div class="body">
+        <div class="f"><label>Valore attuale</label><input type="number" step="0.1" id="grFo" inputmode="decimal"></div>
+        <div class="kpi" style="min-width:0"><div class="l">Rimborso</div><div class="v num" id="grRisultato">—</div></div>
+        <p class="mini">Formula: valore attuale ÷ 2, arrotondato per eccesso.</p>
+      </div>
+    </details>
+    <details class="art">
+      <summary>Valore in rosa da acquisto misto <span class="artag">Art. 33</span></summary>
+      <div class="body">
+        <div class="frow">
+          <div class="f"><label>Cartellini interi ceduti</label><input type="number" step="0.1" id="miInt" inputmode="decimal" placeholder="0"></div>
+          <div class="f"><label>Conguaglio in denaro</label><input type="number" step="0.1" id="miCong" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <div class="frow">
+          <div class="f"><label>Comproprietà cedute (valore pieno)</label><input type="number" step="0.1" id="miCp" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <div class="frow">
+          <div class="f"><label>Prestito ceduto sem. (valore pieno)</label><input type="number" step="0.1" id="miPs" inputmode="decimal" placeholder="0"></div>
+          <div class="f"><label>Prestito ceduto ann. (valore pieno)</label><input type="number" step="0.1" id="miPa" inputmode="decimal" placeholder="0"></div>
+        </div>
+        <div class="kpi" style="min-width:0"><div class="l">Valore in rosa risultante</div><div class="v num" id="miRisultato">—</div><div class="mini" id="miDetail"></div></div>
+        <p class="mini">Contropartite valutate al valore FO: cartellino intero 100%, comproprietà 50%, prestito semestrale 10%, prestito annuale 20%, più eventuale conguaglio in denaro.</p>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -599,7 +639,7 @@ try{
 <script>/* ====== FO MANAGER v3 ====== */
 const RUOLI=['PT','TD','TS','DC','ED','ES','CC','TQ','AD','AS','SP','P'];
 const REPARTO={PT:'P',TD:'D',TS:'D',DC:'D',ED:'C',ES:'C',CC:'C',TQ:'C',AD:'A',AS:'A',SP:'A',P:'A'};
-const STATUS=[['rosa','In rosa'],['comp','Comproprietà (in rosa)'],['compout','Comproprietà (fuori)'],['prestito','Prestito (in rosa)'],['prestout','Prestito (fuori)'],['primavera','Primavera U21']];
+const STATUS=[['rosa','In rosa'],['comp','Comproprietà (in rosa)'],['compout','Comproprietà (fuori)'],['prestito','Prestito (in rosa)'],['prestout','Prestito (fuori)']];
 const STATUS_LBL=Object.fromEntries(STATUS);
 const OUT_ST=['compout','prestout'];               // stipendio e rate NON contano
 const IN_ROSA_ST=['rosa','comp','prestito'];       // contano nei limiti e nel valore rosa (il grigio è un flag a parte)
@@ -731,7 +771,7 @@ function flagChip(name){
 /* ---------- STATO INIZIALE (dati dal tuo Excel) ---------- */
 function defaultState(){
   return {
-    v:7,club:'',season:'',saldoIniziale:0,logo:'',kits:['','',''],
+    v:8,club:'',season:'',saldoIniziale:0,logo:'',kits:['','',''],
     rosa:[],
     ops:[],
     clausole:[],
@@ -771,6 +811,12 @@ if(S.v<6){
 if(S.v<7){
   (S.rosa||[]).forEach(p=>{if(p.nazionalita===undefined)p.nazionalita='';});
   S.v=7;
+}
+/* migrazione v8: rimossa la gestione Primavera — chi aveva quello status torna in rosa normale */
+if(S.v<8){
+  (S.rosa||[]).forEach(p=>{if(p.status==='primavera')p.status='rosa';});
+  (S.mercato||[]).forEach(m=>{delete m.prim;});
+  S.v=8;
 }
 (S.rosa||[]).forEach(p=>{if(p.grigio===undefined)p.grigio=false;if(p.img===undefined)p.img='';if(p.numero===undefined)p.numero='';if(p.magliaImg===undefined)p.magliaImg='';if(p.capitano===undefined)p.capitano=false;if(p.valoreAttuale===undefined||p.valoreAttuale==='')p.valoreAttuale=p.valore;if(p.nazionalita===undefined)p.nazionalita='';});
 if(!S.seasons)S.seasons=[]; if(!S.mercato)S.mercato=[]; if(!S.clausole)S.clausole=[];
@@ -812,6 +858,7 @@ function calc(){
   const paga=S.rosa.filter(p=>!OUT_ST.includes(p.status));      // stipendi e rate
   const inRosa=S.rosa.filter(p=>IN_ROSA_ST.includes(p.status)); // limiti e valore rosa
   const sumVal=inRosa.reduce((a,p)=>a+num(p.valore),0);
+  const sumValAtt=inRosa.reduce((a,p)=>a+valAtt(p),0); // solo indicativo: MAI usato per stipendi/budget/limiti
   const sumStip=paga.reduce((a,p)=>a+num(p.stip),0);
   const sumR1=paga.reduce((a,p)=>a+num(p.rata1),0);
   const sumR2=paga.reduce((a,p)=>a+num(p.rata2),0);
@@ -823,8 +870,10 @@ function calc(){
   const pmTot=S.ops.reduce((a,o)=>a+num(o.pm),0);
   const nPT=inRosa.filter(p=>p.r1==='PT').length;
   const nMov=inRosa.filter(p=>p.r1!=='PT').length;
-  const nPrim=S.rosa.filter(p=>p.status==='primavera').length;
-  return{sumVal,sumStip,sumR1,sumR2,saldo,mid,end,pmTot,nPT,nMov,nPrim,clM,clF};
+  const nTot=inRosa.length;
+  const nGrigi=inRosa.filter(p=>p.grigio).length;
+  const nU21=inRosa.filter(p=>p.u21).length;
+  return{sumVal,sumValAtt,sumStip,sumR1,sumR2,saldo,mid,end,pmTot,nPT,nMov,nTot,nGrigi,nU21,clM,clF};
 }
 function mktCalc(c){
   const rows=S.mercato.filter(m=>m.nome||num(m.vm));
@@ -889,14 +938,12 @@ function statusTags(p){
   if(p.status==='compout')tags.push(el('span',{class:'st outb',title:'Comproprietà fuori rosa: stipendio escluso dai calcoli'},'CP OUT'));
   if(p.status==='prestito')tags.push(el('span',{class:'st pr',title:'In prestito (in rosa)'},'PR'));
   if(p.status==='prestout')tags.push(el('span',{class:'st outb',title:'Ceduto in prestito: stipendio escluso dai calcoli'},'PR OUT'));
-  if(p.status==='primavera')tags.push(el('span',{class:'st u21',title:'Fuori rosa Primavera'},'PRIM'));
   return tags;
 }
 
 /* ---------- ROSA ---------- */
-const GRUPPI=[['P','Portieri'],['D','Difesa'],['C','Centrocampo'],['A','Attacco'],['PRIM','Primavera U21'],['X','Altri']];
+const GRUPPI=[['P','Portieri'],['D','Difesa'],['C','Centrocampo'],['A','Attacco'],['X','Altri']];
 function grpOf(p){
-  if(p.status==='primavera')return'PRIM';
   return REPARTO[p.r1]||'X';
 }
 function renderRosa(){
@@ -905,8 +952,9 @@ function renderRosa(){
   st.append(
     kpi('Portieri',c.nPT+'/3',(c.nPT<2||c.nPT>3)?'ko':'ok'),
     kpi('Movimento',c.nMov+'/22',(c.nMov<16||c.nMov>22)?'ko':'ok'),
-    kpi('Primavera',c.nPrim+'/3',c.nPrim>3?'ko':''),
-    kpi('Valore rosa',fmt(r1v(c.sumVal)),'au'),
+    kpi('Giocatori',String(c.nTot)),
+    kpi('Valore acquisto',fmt(r1v(c.sumVal)),'au'),
+    kpi('Valore attuale',fmt(r1v(c.sumValAtt))),
     kpi('Stipendi',fmt(r2v(c.sumStip),2)),
     kpi('1ª rata · 31/12',fmt(r2v(c.sumR1),2)),
     kpi('2ª rata · fine',fmt(r2v(c.sumR2),2))
@@ -915,13 +963,12 @@ function renderRosa(){
   if(c.nMov>22)msgs.push(`Movimento oltre il limite (${c.nMov}/22, art. 2): alla verifica scatta l\u2019esclusione degli eccedenti + ammenda per calciatore (art. 5).`);
   if(c.nPT>3)msgs.push('Troppi portieri (max 3).');
   if(c.nPT<2||c.nMov<16)msgs.push('Sotto i minimi (16+2): a una partita ufficiale scatta l\u2019esonero (art. 5.2)!');
-  if(c.nPrim>3)msgs.push('Più di 3 U21 in Primavera (art. 4).');
   const bn=$('#rosaBanner'); bn.className='banner'+(msgs.length?' on':''); bn.textContent=msgs.join(' ');
 
   const wrap=$('#rosaList'); wrap.innerHTML='';
   GRUPPI.forEach(([g,lbl])=>{
     const players=S.rosa.filter(p=>grpOf(p)===g);
-    if(!players.length&&(g==='X'||g==='PRIM'))return;
+    if(!players.length&&g==='X')return;
     const panel=el('div',{class:'panel'});
     panel.append(el('div',{class:'sect'},lbl,el('span',{class:'cnt'},String(players.length))));
     if(!players.length)panel.append(el('div',{class:'empty'},'Nessun giocatore'));
@@ -1182,7 +1229,7 @@ function renderBilancio(){
         el('div',{class:'t2'},(x.scad==='meta'?'Metà stagione':x.scad==='fine'?'Fine stagione':'Altro')+(x.incl?' · in proiezione':''))),
       el('div',{class:'right'},el('div',{class:'amt num '+(v>=0?'p':'m')},(v>0?'+':'')+fmt(v)))));
   });
-  pmCalcUpdate();
+  pmCalcUpdate();cpCalcUpdate();grCalcUpdate();miCalcUpdate();
 }
 function opSheet(o,arr){
   const isNew=!arr.includes(o);
@@ -1236,6 +1283,35 @@ function pmCalcUpdate(){
   out.style.color=d>0?'var(--pos)':(d<0?'var(--neg)':'var(--mut)');
   det.textContent='costo residuo '+fmt(r2v(residuo),2)+' ('+fmt(num(aRaw))+' ÷ '+anni+(anni>1?' stagioni)':' stagione)')+(anni>1?' · secco: '+fmt(r2v(num(vRaw)-num(aRaw)),2):'');
 }
+function cpCalcUpdate(){
+  const out=$('#cpRisultato'); if(!out)return;
+  const fo=$('#cpFo').value,rosa=$('#cpRosa').value;
+  if(!fo&&!rosa){out.textContent='—';return;}
+  const r=r2v((0.6*num(fo)+0.4*num(rosa))/2);
+  out.textContent=fmt(r,2);
+}
+function grCalcUpdate(){
+  const out=$('#grRisultato'); if(!out)return;
+  const v=$('#grFo').value;
+  if(!v){out.textContent='—';return;}
+  const r=Math.ceil(num(v)/2*10-1e-9)/10;
+  out.textContent=fmt(r,1);
+}
+function miCalcUpdate(){
+  const out=$('#miRisultato'),det=$('#miDetail'); if(!out)return;
+  const iInt=$('#miInt').value,iCong=$('#miCong').value,iCp=$('#miCp').value,iPs=$('#miPs').value,iPa=$('#miPa').value;
+  if(!iInt&&!iCong&&!iCp&&!iPs&&!iPa){out.textContent='—';det.textContent='';return;}
+  const vInt=num(iInt),vCong=num(iCong),vCp=num(iCp)*0.5,vPs=num(iPs)*0.10,vPa=num(iPa)*0.20;
+  const tot=r2v(vInt+vCp+vPs+vPa+vCong);
+  out.textContent=fmt(tot,2);
+  const parts=[];
+  if(vInt)parts.push('cartellini '+fmt(vInt));
+  if(num(iCp))parts.push('comproprietà '+fmt(r2v(vCp),2)+' (50% di '+fmt(num(iCp))+')');
+  if(num(iPs))parts.push('prestito sem. '+fmt(r2v(vPs),2)+' (10% di '+fmt(num(iPs))+')');
+  if(num(iPa))parts.push('prestito ann. '+fmt(r2v(vPa),2)+' (20% di '+fmt(num(iPa))+')');
+  if(vCong)parts.push('conguaglio '+(vCong>0?'+':'')+fmt(vCong));
+  det.textContent=parts.join(' + ')||'';
+}
 
 /* ---------- MERCATO ---------- */
 function renderMercato(){
@@ -1247,11 +1323,13 @@ function renderMercato(){
     kpi('Dopo acquisti',fmt(r2v(k.after),2),k.after<0?'ko':'ok'),
     kpi('Proiez. 31/12',fmt(r2v(k.mid),2),k.mid<0?'ko':'ok'),
     kpi('Proiez. fine',fmt(r2v(k.end),2),k.end<0?'ko':'ok'),
-    kpi('Posti liberi',`${Math.max(22-c.nMov,0)}M · ${Math.max(3-c.nPT,0)}P · ${Math.max(3-c.nPrim,0)}U`)
+    kpi('Giocatori',String(c.nTot)),
+    kpi('Grigi',String(c.nGrigi)),
+    kpi('U21',String(c.nU21))
   );
   const bn=$('#mktBanner'); const msgs=[];
   if(k.after<0)msgs.push(`Sforamento di ${fmt(r1v(-k.after))}: ammenda 50% (${fmt(r1v(-k.after*0.5))}) + annullamento offerte (art. 29.5).`);
-  const nObiettivi=S.mercato.filter(m=>!m.prim&&(m.nome||num(m.vm))).length;
+  const nObiettivi=S.mercato.filter(m=>(m.nome||num(m.vm))).length;
   const posti=Math.max(22-c.nMov,0)+Math.max(3-c.nPT,0);
   if(nObiettivi>posti)msgs.push(`In lista ${nObiettivi} giocatori ma solo ${posti} posti vacanti (art. 26.3).`);
   bn.className='banner'+(msgs.length?' on':''); bn.textContent=msgs.join(' ');
@@ -1265,7 +1343,6 @@ function renderMercato(){
       badges.append(el('span',{class:'rb '+(REPARTO[R]||'x')},R));});
     if(!badges.children.length)badges.append(el('span',{class:'rb x'},String(i+1)));
     const t1=el('div',{class:'t1'},el('span',{class:'nm-txt'},m.nome||'Obiettivo '+(i+1)));
-    if(m.prim)t1.append(el('span',{class:'st u21'},'PRIM'));
     const t2=el('div',{class:'t2'});
     if(m.squadra)t2.append(teamBadge(m.squadra),el('span',{},m.squadra),el('span',{},'·'));
     t2.append(el('span',{},'stip. '+fmt(num(m.stip))+' · rate '+fmt(num(m.rata1),2)+' + '+fmt(num(m.rata2))));
@@ -1280,16 +1357,14 @@ function mktSheet(m){
     const iN=tin(m.nome),iSq=tin(m.squadra),iR=tin(m.ruoli,'text',null,{placeholder:'es. AD AS'});
     const iV=tin(m.vm,'number','0.1'),iS=tin(m.stip,'number','0.1');
     const iA=tin(m.rata1,'number','0.05'),iB=tin(m.rata2,'number','0.1');
-    const t=toggle('Destinato alla Primavera (U21)',m.prim);
     iV.addEventListener('input',()=>{iS.value=stipAuto(iV.value);iA.value=rata1Auto(iS.value);iB.value=rata2Auto(iS.value);});
     iS.addEventListener('input',()=>{iA.value=rata1Auto(iS.value);iB.value=rata2Auto(iS.value);});
     body.append(
       el('div',{class:'frow'},fld('Giocatore',iN),fld('Squadra reale',iSq)),
       el('div',{class:'frow'},fld('Ruoli',iR),fld('VM / offerta',iV)),
-      el('div',{class:'frow'},fld('Stipendio (auto 10%)',iS),fld('1ª rata',iA),fld('2ª rata',iB)),
-      t.node);
+      el('div',{class:'frow'},fld('Stipendio (auto 10%)',iS),fld('1ª rata',iA),fld('2ª rata',iB)));
     body.append(actions(()=>{
-      Object.assign(m,{nome:iN.value,squadra:iSq.value,ruoli:iR.value,vm:iV.value,stip:iS.value,rata1:iA.value,rata2:iB.value,prim:t.cb.checked});
+      Object.assign(m,{nome:iN.value,squadra:iSq.value,ruoli:iR.value,vm:iV.value,stip:iS.value,rata1:iA.value,rata2:iB.value});
       if(isNew)S.mercato.push(m);
       save();closeSheet();renderAll();
     }, isNew?null:()=>{S.mercato=S.mercato.filter(x=>x.id!==m.id);save();closeSheet();renderAll();}));
@@ -1659,7 +1734,7 @@ document.querySelectorAll('#statsSeg button').forEach(b=>b.addEventListener('cli
 $('#fab').addEventListener('click',()=>{
   if(page==='rosa')playerEditSheet({id:uid(),nome:'',r1:'',r2:'',r3:'',u21:false,grigio:false,capitano:false,numero:'',img:'',magliaImg:'',squadra:'',nazionalita:'',valore:'',valoreAttuale:'',stip:'',rata1:'',rata2:'',status:'rosa'});
   if(page==='bilancio')opSheet({id:uid(),data:new Date().toISOString().slice(0,10),op:'',dare:'',avere:'',pm:''},S.ops);
-  if(page==='mercato')mktSheet({id:uid(),nome:'',squadra:'',ruoli:'',vm:'',stip:'',rata1:'',rata2:'',prim:false});
+  if(page==='mercato')mktSheet({id:uid(),nome:'',squadra:'',ruoli:'',vm:'',stip:'',rata1:'',rata2:''});
   if(page==='stats'&&statsSub==='gioc')statSheet({id:uid(),nome:'',ruolo:'',p:'',g:'',a:'',gone:false,stagione:(statsSeason&&statsSeason!==ALL_SEASONS)?statsSeason:(S.season||allSeasonsList()[0]||'')});
   if(page==='stats'&&statsSub==='palm')palmSheet({id:uid(),stagione:S.season||'',comp:'campionato',dett:'',piazz:'',esito:''});
 });
@@ -1694,6 +1769,9 @@ $('#editSaldoIni').addEventListener('click',e=>{e.stopPropagation();
 $('#addClau').addEventListener('click',e=>{e.stopPropagation();clauSheet({id:uid(),desc:'',imp:'',scad:'fine',incl:true});});
 $('#addSeason').addEventListener('click',e=>{e.stopPropagation();seasonSheet({id:uid(),name:'',saldoIniziale:'',note:'',ops:[],kits:['','','']});});
 ['pmAcq','pmVen','pmAnni'].forEach(id=>$('#'+id).addEventListener('input',pmCalcUpdate));
+['cpFo','cpRosa'].forEach(id=>$('#'+id).addEventListener('input',cpCalcUpdate));
+$('#grFo').addEventListener('input',grCalcUpdate);
+['miInt','miCong','miCp','miPs','miPa'].forEach(id=>$('#'+id).addEventListener('input',miCalcUpdate));
 $('#btnClub').addEventListener('click',clubSheet);
 $('#btnArchive').addEventListener('click',()=>{
   if(!confirm('Archiviare la stagione '+S.season+'? Movimenti, clausole e divise passano nello Storico; il saldo finale diventa il saldo iniziale della nuova stagione.'))return;
@@ -1731,6 +1809,11 @@ $('#fileImport').addEventListener('change',e=>{
     if(S.v<7){
       S.rosa.forEach(p=>{if(p.nazionalita===undefined)p.nazionalita='';});
       S.v=7;
+    }
+    if(S.v<8){
+      S.rosa.forEach(p=>{if(p.status==='primavera')p.status='rosa';});
+      (S.mercato||[]).forEach(m=>{delete m.prim;});
+      S.v=8;
     }
     S.rosa.forEach(p=>{if(p.grigio===undefined)p.grigio=false;if(p.img===undefined)p.img='';if(p.numero===undefined)p.numero='';if(p.magliaImg===undefined)p.magliaImg='';if(p.capitano===undefined)p.capitano=false;if(p.valoreAttuale===undefined||p.valoreAttuale==='')p.valoreAttuale=p.valore;if(p.nazionalita===undefined)p.nazionalita='';});
     if(!S.seasons)S.seasons=[];if(!S.mercato)S.mercato=[];if(!S.clausole)S.clausole=[];
