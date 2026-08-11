@@ -221,7 +221,7 @@ body.theme-bethub .trof .timg{width:100%;aspect-ratio:1/1;object-fit:cover;displ
 body.theme-bethub .trof .tt{padding:8px 10px}
 body.theme-bethub .trof .tt .a{font-weight:600;font-size:.84rem}
 body.theme-bethub .trof .tt .b{font-size:.7rem;color:var(--mut);margin-top:2px;line-height:1.4;font-weight:400}
-@media(min-width:960px){html{font-size:16px}body.theme-bethub main{max-width:840px;padding:20px 20px 0}body.theme-bethub #top{padding:15px 22px}body.theme-bethub #top .who .nm{font-size:1.08rem}body.theme-bethub .item{padding:13px 18px}body.theme-bethub .strip{gap:9px}body.theme-bethub .kpi{min-width:132px;padding:13px 16px}body.theme-bethub .kpi .l{font-size:.72rem}body.theme-bethub .kpi .v{font-size:1.3rem}body.theme-bethub .panel{margin-bottom:13px}body.theme-bethub .ptitle h2{font-size:1.35rem}body.theme-bethub .sect{padding:12px 17px 9px;font-size:.7rem}body.theme-bethub #rosaList{display:grid;grid-template-columns:1fr 1fr;gap:13px;align-items:start}body.theme-bethub #rosaList .panel{margin-bottom:0}}
+@media(min-width:960px){html{font-size:16px}body.theme-bethub main{max-width:840px;padding:20px 20px 0}body.theme-bethub #top{padding:15px 22px}body.theme-bethub #top .who .nm{font-size:1.08rem}body.theme-bethub .item{padding:13px 18px}body.theme-bethub .strip{gap:9px}body.theme-bethub .kpi{min-width:132px;padding:13px 16px}body.theme-bethub .kpi .l{font-size:.72rem}body.theme-bethub .kpi .v{font-size:1.3rem}body.theme-bethub .panel{margin-bottom:13px}body.theme-bethub .ptitle h2{font-size:1.35rem}body.theme-bethub .sect{padding:12px 17px 9px;font-size:.7rem}}
 body.theme-kickest{
   --bg:#F1EFE6; --surf:#FFFFFF; --surf2:#F1EFE6; --surf3:#E7E3D6; --line:rgba(20,20,15,.1); --line2:rgba(20,20,15,.18);
   --txt:#15150F; --mut:#6E6C60; --dim:#9C9A8C;
@@ -434,7 +434,7 @@ body.theme-kickest .trof .timg{width:100%;aspect-ratio:1/1;object-fit:cover;disp
 body.theme-kickest .trof .tt{padding:9px 11px}
 body.theme-kickest .trof .tt .a{font-weight:800;font-size:.86rem}
 body.theme-kickest .trof .tt .b{font-size:.72rem;color:var(--mut);margin-top:2px;line-height:1.4;font-weight:500}
-@media(min-width:960px){html{font-size:16px}body.theme-kickest main{max-width:860px;padding:20px 20px 0}body.theme-kickest #top{padding:15px 22px}body.theme-kickest #top .who .nm{font-size:1.1rem}body.theme-kickest .item{padding:13px 18px}body.theme-kickest .strip{gap:10px}body.theme-kickest .kpi{min-width:134px;padding:13px 16px}body.theme-kickest .kpi .l{font-size:.66rem}body.theme-kickest .kpi .v{font-size:1.42rem}body.theme-kickest .panel{margin-bottom:14px}body.theme-kickest .ptitle h2{font-size:1.4rem}body.theme-kickest .sect{padding:12px 17px}body.theme-kickest #rosaList{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}body.theme-kickest #rosaList .panel{margin-bottom:0}}</style>
+@media(min-width:960px){html{font-size:16px}body.theme-kickest main{max-width:860px;padding:20px 20px 0}body.theme-kickest #top{padding:15px 22px}body.theme-kickest #top .who .nm{font-size:1.1rem}body.theme-kickest .item{padding:13px 18px}body.theme-kickest .strip{gap:10px}body.theme-kickest .kpi{min-width:134px;padding:13px 16px}body.theme-kickest .kpi .l{font-size:.66rem}body.theme-kickest .kpi .v{font-size:1.42rem}body.theme-kickest .panel{margin-bottom:14px}body.theme-kickest .ptitle h2{font-size:1.4rem}body.theme-kickest .sect{padding:12px 17px}}</style>
 </head>
 <body class="theme-bethub">
 <script>
@@ -491,19 +491,19 @@ try{
     <p class="hint">Importo positivo = incasso atteso, negativo = pagamento. Con "in proiezione" attivo l'importo entra nel saldo previsto alla scadenza.</p>
   </div>
   <div class="panel">
-    <div class="sect">Calcolatore plus / minus</div>
-    <div style="padding:12px 14px">
-      <div class="frow">
-        <div class="f"><label>Cifra acquisto</label><input type="number" step="0.1" id="pmAcq" inputmode="decimal"></div>
-        <div class="f"><label>Cifra vendita</label><input type="number" step="0.1" id="pmVen" inputmode="decimal"></div>
-        <div class="f"><label>Stagioni al club</label><input type="number" step="1" min="1" id="pmAnni" inputmode="numeric" placeholder="1"></div>
+    <div class="sect">Calcolatori</div>
+    <details class="art">
+      <summary>Plus / minus</summary>
+      <div class="body">
+        <div class="frow">
+          <div class="f"><label>Cifra acquisto</label><input type="number" step="0.1" id="pmAcq" inputmode="decimal"></div>
+          <div class="f"><label>Cifra vendita</label><input type="number" step="0.1" id="pmVen" inputmode="decimal"></div>
+          <div class="f"><label>Stagioni al club</label><input type="number" step="1" min="1" id="pmAnni" inputmode="numeric" placeholder="1"></div>
+        </div>
+        <div class="kpi" style="min-width:0"><div class="l">Plus / Minus</div><div class="v num" id="pmRisultato">—</div><div class="mini" id="pmDetail"></div></div>
+        <p class="mini">Formula: vendita − (acquisto ÷ stagioni di permanenza). Con i rinnovi annuali il cartellino si "riammortizza" ogni stagione, quindi il costo residuo scende con gli anni: è di fatto un ammortamento lineare, la versione FO della plusvalenza reale. Con 1 stagione coincide con vendita − acquisto.</p>
       </div>
-      <div class="kpi" style="min-width:0"><div class="l">Plus / Minus</div><div class="v num" id="pmRisultato">—</div><div class="mini" id="pmDetail"></div></div>
-      <p class="mini">Formula: vendita − (acquisto ÷ stagioni di permanenza). Con i rinnovi annuali il cartellino si "riammortizza" ogni stagione, quindi il costo residuo scende con gli anni: è di fatto un ammortamento lineare, la versione FO della plusvalenza reale. Con 1 stagione coincide con vendita − acquisto.</p>
-    </div>
-  </div>
-  <div class="panel">
-    <div class="sect">Altri calcolatori</div>
+    </details>
     <details class="art">
       <summary>Rimborso comproprietà obbligata <span class="artag">Art. 38</span></summary>
       <div class="body">
