@@ -1,6 +1,6 @@
 # Calcolatore Sorare
 
-Web app in un solo file HTML (PWA) per Sorare: inserisci il punteggio da raggiungere, la quota % e il bonus carta di ogni giocatore, e vedi quanto deve fare ciascuno. Dopo ogni partita inserisci il punteggio ufficiale e il resto si ricalcola.
+Web app in un solo file HTML (PWA) per Sorare: inserisci il punteggio da raggiungere e il bonus carta di ogni giocatore. Puoi scrivere un punteggio base previsto per chi vuoi: gli altri giocatori si compilano da soli con lo stesso punteggio base, in modo da raggiungere il target. Dopo ogni partita inserisci il punteggio ufficiale e il resto si ricalcola.
 
 - Più lineup salvate: crea, rinomina, duplica, riapri, modifica, elimina
 - Salvataggio automatico su ogni modifica (localStorage del dispositivo)

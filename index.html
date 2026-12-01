@@ -54,6 +54,8 @@ input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid 
 .card-head input{font-weight:600}
 .rm{flex:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:1.1rem;line-height:1}
 .fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+input.auto{color:var(--muted);font-style:italic;border-style:dashed}
+.tag{font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .result{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
 .need{font-family:var(--font-display);font-size:2.1rem;font-weight:600;line-height:1}
 .need small{font-size:.8rem;color:var(--muted);font-weight:500;margin-left:4px}
@@ -79,7 +81,7 @@ button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-colo
 <div class="wrap">
   <div>
     <h1>Calcolatore Sorare</h1>
-    <p class="sub">Imposta il punteggio da raggiungere e la quota di ogni giocatore. Dopo ogni partita inserisci il punteggio ufficiale: il resto si ricalcola.</p>
+    <p class="sub">Imposta il punteggio da raggiungere e il bonus carta di ogni giocatore. Se vuoi, inserisci un previsto per qualcuno: gli altri si calcolano da soli. Dopo ogni partita inserisci il punteggio ufficiale.</p>
   </div>
 
   <div class="panel lineups">
@@ -126,12 +128,10 @@ button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-colo
 
   <div class="actions">
     <button class="btn primary" id="add" type="button">Aggiungi giocatore</button>
-    <button class="btn" id="equal" type="button">Quote uguali</button>
-    <button class="btn" id="norm" type="button">Porta le quote a 100%</button>
-    <button class="btn" id="reset" type="button">Azzera punteggi</button>
-    <span class="pct-sum num" id="pct-sum"></span>
+    <button class="btn" id="clearpred" type="button">Azzera previsti</button>
+    <button class="btn" id="reset" type="button">Azzera ufficiali</button>
   </div>
-  <p class="note">Quota %: parte del target che vuoi chiedere a quel giocatore. Bonus carta %: moltiplica il punteggio base (es. 10 = +10%). Il punteggio ufficiale va inserito come punteggio base della partita. Ogni modifica si salva da sola nella lineup selezionata, su questo dispositivo. Per spostare le lineup tra PC e telefono usa Esporta e Importa backup.</p>
+  <p class="note">Bonus carta %: moltiplica il punteggio base (10 = +10%). Previsto base: scrivilo solo dove vuoi tu; i campi in corsivo sono calcolati in automatico e si aggiornano da soli (se ne scrivi uno, resta tuo finché non lo svuoti). I giocatori senza previsto prendono tutti lo stesso punteggio base, in modo da coprire i punti che mancano al target. Ufficiale: il punteggio base reale a fine partita, ha la precedenza e ridistribuisce il resto. Ogni modifica si salva da sola nella lineup selezionata, su questo dispositivo. Per spostare le lineup tra PC e telefono usa Esporta e Importa backup.</p>
 </div>
 
 <script>
@@ -141,7 +141,8 @@ button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-colo
   var $=function(id){return document.getElementById(id)};
 
   function uid(){return "l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
-  function mkPlayer(n){return {name:"Giocatore "+n,pct:20,bonus:0,score:""}}
+  function mkPlayer(n){return {name:"Giocatore "+n,bonus:0,pred:"",score:""}}
+  function norm(lu){lu.players.forEach(function(p){if(p.pred===undefined)p.pred=(p.hyp!==undefined&&String(p.hyp).trim()!=="")?p.hyp:"";if(p.score===undefined)p.score="";if(p.bonus===undefined)p.bonus=0;if(p.name===undefined)p.name="Giocatore";delete p.forecast;delete p.hyp;delete p.pct});return lu}
   function mkLineup(name,players,target){
     var ps=players||[1,2,3,4,5].map(mkPlayer);
     return {id:uid(),name:name||"Nuova lineup",target:target==null?260:target,players:ps,updated:Date.now()};
@@ -153,13 +154,14 @@ button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-colo
   function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
   function touch(){L().updated=Date.now();save();renderMeta();updateSelectLabel()}
   function valid(s){return s&&Array.isArray(s.lineups)&&s.lineups.length&&s.lineups.every(function(l){return l&&Array.isArray(l.players)})}
+  function hasPred(p){return String(p.pred).trim()!==""}
 
   function load(){
-    try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(valid(s)){state=s;if(!L())state.cur=state.lineups[0].id;return}}catch(e){}
+    try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(valid(s)){s.lineups.forEach(norm);state=s;if(!L())state.cur=state.lineups[0].id;return}}catch(e){}
     try{ // migra la versione precedente, se presente
       var o=JSON.parse(localStorage.getItem(OLD_KEY)||"null");
       if(o&&Array.isArray(o.players)&&o.players.length){
-        var m=mkLineup("Lineup 1",o.players,num(o.target));state.lineups=[m];state.cur=m.id;save();return}
+        var m=norm(mkLineup("Lineup 1",o.players,num(o.target)));state.lineups=[m];state.cur=m.id;save();return}
     }catch(e){}
     var f=mkLineup("Lineup 1");state.lineups=[f];state.cur=f.id;
   }
@@ -236,7 +238,7 @@ button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-colo
         var added=0,ids={};state.lineups.forEach(function(l){ids[l.id]=1});
         s.lineups.forEach(function(l){
           if(ids[l.id])l.id=uid();
-          l.name=l.name||"Lineup importata";l.updated=l.updated||Date.now();
+          norm(l);l.name=l.name||"Lineup importata";l.updated=l.updated||Date.now();
           state.lineups.push(l);ids[l.id]=1;added++;
         });
         save();showLineup();say("Importate "+added+(added===1?" lineup.":" lineup."));
@@ -255,14 +257,14 @@ button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-colo
       c.innerHTML=
         '<div class="card-head"><input data-f="name" aria-label="Nome giocatore" id="n'+i+'"><button class="rm" type="button" data-rm="'+i+'" aria-label="Rimuovi giocatore">×</button></div>'+
         '<div class="fields">'+
-        '<div><label for="p'+i+'">Quota %</label><input data-f="pct" id="p'+i+'" type="number" inputmode="decimal" min="0" step="0.5"></div>'+
         '<div><label for="b'+i+'">Bonus carta %</label><input data-f="bonus" id="b'+i+'" type="number" inputmode="decimal" min="0" step="0.5"></div>'+
-        '<div><label for="s'+i+'">Punteggio ufficiale</label><input data-f="score" id="s'+i+'" type="number" inputmode="decimal" min="0" step="0.5" placeholder="da giocare"></div>'+
+        '<div><label for="p'+i+'">Previsto base</label><input data-f="pred" id="p'+i+'" type="number" inputmode="decimal" min="0" step="0.5"></div>'+
+        '<div><label for="s'+i+'">Ufficiale</label><input data-f="score" id="s'+i+'" type="number" inputmode="decimal" min="0" step="0.5" placeholder="da giocare"></div>'+
         '</div>'+
         '<div class="result"><div class="need num"></div><div class="detail num"></div></div>';
       host.appendChild(c);
       c.querySelector('[data-f="name"]').value=p.name;
-      c.querySelector('[data-f="pct"]').value=p.pct;
+      c.querySelector('[data-f="pred"]').value=p.pred;
       c.querySelector('[data-f="bonus"]').value=p.bonus;
       c.querySelector('[data-f="score"]').value=p.score;
     });
@@ -270,51 +272,61 @@ button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-colo
   }
 
   function update(){
-    var lu=L(),players=lu.players;
-    var target=num(lu.target), done=0, wsum=0, todo=0, allw=0;
+    var lu=L(),players=lu.players,target=num(lu.target);
+    var official=0,manual=0,todo=0,nAuto=0,bAuto=0;
     players.forEach(function(p){
-      var b=1+num(p.bonus)/100; allw+=num(p.pct);
-      if(played(p)) done+=num(p.score)*b; else {wsum+=num(p.pct);todo++}
+      var b=1+num(p.bonus)/100;
+      if(played(p)) official+=num(p.score)*b;
+      else {todo++; if(hasPred(p)) manual+=num(p.pred)*b; else {nAuto++;bAuto+=b}}
     });
-    var left=Math.max(0,target-done);
+    var left=Math.max(0,target-official);
+    var rest=Math.max(0,target-official-manual);
+    var baseAuto=(rest>0&&bAuto>0)?rest/bAuto:0;
     $("s-target").textContent=fmt(target);
-    $("s-done").textContent=fmt(done);
+    $("s-done").textContent=fmt(official);
     $("s-left").textContent=fmt(left);
     $("s-todo").textContent=todo;
-    $("bar").style.width=(target>0?Math.min(100,done/target*100):0)+"%";
+    $("bar").style.width=(target>0?Math.min(100,(official+manual)/target*100):0)+"%";
 
     var cards=host.children, anyImpossible=false;
     players.forEach(function(p,i){
       var c=cards[i]; if(!c)return;
       var b=1+num(p.bonus)/100, need=c.querySelector(".need"), det=c.querySelector(".detail");
+      var inp=c.querySelector('[data-f="pred"]'), focused=(document.activeElement===inp);
       c.classList.toggle("played",played(p));
       det.className="detail num";
+      var auto=!played(p)&&!hasPred(p);
+      inp.classList.toggle("auto",auto);
       if(played(p)){
         var contrib=num(p.score)*b;
         need.innerHTML=fmt(contrib)+'<small>pt fatti</small>';
         det.textContent="base "+fmt(num(p.score))+" × "+fmt(b)+" bonus";
-        var plan=target*(allw>0?num(p.pct)/allw:0);
-        if(plan>0){var d=contrib-plan; det.textContent+=" · "+(d>=0?"+":"")+fmt(d)+" vs quota"; det.classList.add(d>=0?"good":"bad")}
+        if(hasPred(p)){var d=contrib-num(p.pred)*b;det.textContent+=" · "+(d>=0?"+":"")+fmt(d)+" vs previsto";det.classList.add(d>=0?"good":"bad")}
+        else if(!focused) inp.value="";
+      } else if(hasPred(p)){
+        need.innerHTML=fmt(num(p.pred))+'<small>base previsto</small>';
+        det.textContent="= "+fmt(num(p.pred)*b)+" pt con bonus · scelto da te";
+        if(num(p.pred)>100){det.classList.add("bad");det.textContent+=" · oltre 100";anyImpossible=true}
       } else {
-        var share=0;
-        if(left>0&&wsum>0) share=left*num(p.pct)/wsum;
-        var base=share/b;
-        need.innerHTML=fmt(base)+'<small>base da fare</small>';
-        det.textContent=left>0?("= "+fmt(share)+" pt con bonus"):"obiettivo già raggiunto";
-        if(base>100){det.classList.add("bad");det.textContent+=" · oltre 100, difficile";anyImpossible=true}
+        need.innerHTML=fmt(baseAuto)+'<small>base da fare</small>';
+        det.textContent=(baseAuto>0)?("= "+fmt(baseAuto*b)+" pt con bonus · calcolato"):"già coperto dagli altri";
+        if(!focused) inp.value=baseAuto>0?String(Math.round(baseAuto*10)/10):"0";
+        if(baseAuto>100){det.classList.add("bad");det.textContent+=" · oltre 100, difficile";anyImpossible=true}
       }
     });
 
     var m=$("msg");m.className="msg";
+    var tot=official+manual;
     if(target<=0){m.textContent="Inserisci il punteggio da raggiungere."}
-    else if(done>=target){m.textContent="Obiettivo raggiunto con "+fmt(done-target)+" punti in più.";m.classList.add("good")}
+    else if(official>=target){m.textContent="Obiettivo già raggiunto con "+fmt(official-target)+" punti in più."; m.classList.add("good")}
     else if(todo===0){m.textContent="Tutti hanno giocato: mancano "+fmt(left)+" punti.";m.classList.add("bad")}
-    else if(wsum<=0){m.textContent="I giocatori rimasti hanno quota 0%: assegna una quota.";m.classList.add("warn")}
-    else if(anyImpossible){m.textContent="Manca un punteggio base sopra 100 a qualcuno: obiettivo difficile.";m.classList.add("warn")}
-    else {m.textContent="Mancano "+fmt(left)+" punti, divisi tra "+todo+(todo===1?" giocatore.":" giocatori.")}
-
-    var ps=$("pct-sum");ps.textContent="Somma quote: "+fmt(allw)+"%";
-    ps.classList.toggle("bad",Math.abs(allw-100)>0.05);
+    else if(nAuto===0){
+      if(tot>=target){m.textContent="Con i tuoi previsti l'obiettivo è raggiunto (+"+fmt(tot-target)+" punti).";m.classList.add("good")}
+      else{m.textContent="Con i tuoi previsti mancano ancora "+fmt(target-tot)+" punti.";m.classList.add("warn")}
+    }
+    else if(rest<=0){m.textContent="I tuoi previsti coprono già il target: gli altri "+nAuto+(nAuto===1?" può fare":" possono fare")+" anche 0.";m.classList.add("good")}
+    else if(anyImpossible){m.textContent="Serve un punteggio base sopra 100 a qualcuno: obiettivo difficile.";m.classList.add("warn")}
+    else {m.textContent="Mancano "+fmt(left)+" punti"+(manual>0?(", di cui "+fmt(manual)+" coperti dai tuoi previsti"):"")+". Gli altri "+nAuto+(nAuto===1?" deve":" devono")+" fare "+fmt(baseAuto)+" di base ciascuno."}
   }
 
   host.addEventListener("input",function(e){
@@ -323,6 +335,7 @@ button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-colo
     L().players[i][f]=e.target.value;
     touch();update();
   });
+  host.addEventListener("focusout",function(){update()});
   host.addEventListener("click",function(e){
     var r=e.target.closest("[data-rm]"); if(!r)return;
     if(L().players.length<=1)return;
@@ -331,16 +344,10 @@ button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-colo
   $("target").addEventListener("input",function(e){L().target=e.target.value;touch();update()});
   $("add").addEventListener("click",function(){
     var ps=L().players;if(ps.length>=10)return;
-    var p=mkPlayer(ps.length+1);p.pct=0;ps.push(p);touch();build();
+    ps.push(mkPlayer(ps.length+1));touch();build();
   });
-  $("equal").addEventListener("click",function(){
-    var ps=L().players,q=Math.round(1000/ps.length)/10;
-    ps.forEach(function(p){p.pct=q});touch();build();
-  });
-  $("norm").addEventListener("click",function(){
-    var ps=L().players,s=0;ps.forEach(function(p){s+=num(p.pct)});
-    if(s<=0)return;
-    ps.forEach(function(p){p.pct=Math.round(num(p.pct)/s*1000)/10});touch();build();
+  $("clearpred").addEventListener("click",function(){
+    L().players.forEach(function(p){p.pred=""});touch();build();
   });
   $("reset").addEventListener("click",function(){
     L().players.forEach(function(p){p.score=""});touch();build();
