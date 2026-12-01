@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Calcolatore Sorare</title>
+<meta name="theme-color" content="#2b55e0">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: colonna singola su telefono, gestione lineup e riepilogo in alto, schede giocatore a griglia su schermi larghi */
+:root{
+  color-scheme:light;
+  --bg:#f2f4f8; --surface:#ffffff; --fg:#141824; --muted:#5d6579; --line:#d9dee9;
+  --accent:#2b55e0; --accent-fg:#ffffff; --good:#17803d; --warn:#b45309; --bad:#c42b2b; --field:#f7f8fb;
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0e1118; --surface:#171b26; --fg:#eef0f6; --muted:#98a0b5; --line:#2a3042;
+  --accent:#6d8dff; --accent-fg:#0e1118; --good:#4cc77a; --warn:#f0a24b; --bad:#ff7b7b; --field:#10141d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0e1118; --surface:#171b26; --fg:#eef0f6; --muted:#98a0b5; --line:#2a3042;
+  --accent:#6d8dff; --accent-fg:#0e1118; --good:#4cc77a; --warn:#f0a24b; --bad:#ff7b7b; --field:#10141d; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.45;
+  padding-block:calc(20px + env(safe-area-inset-top,0px)) calc(40px + env(safe-area-inset-bottom,0px));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:960px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--font-display);font-size:1.6rem;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{color:var(--muted);margin:2px 0 0;font-size:.9rem}
+.num{font-variant-numeric:tabular-nums}
+label{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:4px}
+input,select{width:100%;min-width:0;font:inherit;color:var(--fg);background:var(--field);border:1px solid var(--line);border-radius:8px;padding:9px 10px;font-variant-numeric:tabular-nums}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.top{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:700px){.top{grid-template-columns:260px minmax(0,1fr);align-items:stretch}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px}
+.target input{font-family:var(--font-display);font-size:1.8rem;font-weight:600;padding:8px 10px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:520px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.stat .v{font-family:var(--font-display);font-size:1.6rem;font-weight:600;line-height:1.1}
+.stat .k{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--accent);width:0;transition:width .25s}
+.msg{margin-top:10px;font-size:.88rem}
+.msg.good{color:var(--good)} .msg.warn{color:var(--warn)} .msg.bad{color:var(--bad)}
+.players{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:700px){.players{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.played{border-color:var(--good)}
+.card-head{display:flex;gap:8px;align-items:center}
+.card-head input{font-weight:600}
+.rm{flex:none;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;width:36px;height:36px;cursor:pointer;font-size:1.1rem;line-height:1}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.result{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.need{font-family:var(--font-display);font-size:2.1rem;font-weight:600;line-height:1}
+.need small{font-size:.8rem;color:var(--muted);font-weight:500;margin-left:4px}
+.detail{font-size:.85rem;color:var(--muted);text-align:right}
+.detail.bad{color:var(--bad)} .detail.good{color:var(--good)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button.btn{font:inherit;font-weight:600;border-radius:8px;padding:9px 14px;cursor:pointer;border:1px solid var(--line);background:var(--surface);color:var(--fg)}
+button.btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}
+button.btn.danger{color:var(--bad)}
+button.btn.danger.armed{background:var(--bad);color:var(--accent-fg);border-color:var(--bad)}
+.pct-sum{margin-left:auto;font-size:.88rem;color:var(--muted)}
+.pct-sum.bad{color:var(--warn)}
+.note{font-size:.8rem;color:var(--muted);margin:0}
+.lineups{display:flex;flex-direction:column;gap:12px}
+.lu-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@media(min-width:600px){.lu-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.lu-meta{font-size:.8rem;color:var(--muted)}
+.tmsg{font-size:.85rem;color:var(--muted);min-height:1.2em}
+.hidden-file{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div>
+    <h1>Calcolatore Sorare</h1>
+    <p class="sub">Imposta il punteggio da raggiungere e la quota di ogni giocatore. Dopo ogni partita inserisci il punteggio ufficiale: il resto si ricalcola.</p>
+  </div>
+
+  <div class="panel lineups">
+    <div class="lu-row">
+      <div>
+        <label for="lu-select">Lineup salvate</label>
+        <select id="lu-select"></select>
+      </div>
+      <div>
+        <label for="lu-name">Nome lineup</label>
+        <input id="lu-name" type="text" maxlength="60" autocomplete="off">
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="lu-new" type="button">Nuova lineup</button>
+      <button class="btn" id="lu-dup" type="button">Duplica</button>
+      <button class="btn danger" id="lu-del" type="button">Elimina</button>
+      <button class="btn" id="lu-export" type="button">Esporta backup</button>
+      <button class="btn" id="lu-import" type="button">Importa backup</button>
+      <input class="hidden-file" id="lu-file" type="file" accept="application/json,.json">
+    </div>
+    <div class="lu-meta" id="lu-meta"></div>
+    <div class="tmsg" id="tmsg" role="status"></div>
+  </div>
+
+  <div class="top">
+    <div class="panel target">
+      <label for="target">Punteggio da raggiungere</label>
+      <input id="target" type="number" inputmode="decimal" min="0" step="1">
+    </div>
+    <div class="panel">
+      <div class="stats">
+        <div class="stat"><div class="k">Target</div><div class="v num" id="s-target">0</div></div>
+        <div class="stat"><div class="k">Fatto</div><div class="v num" id="s-done">0</div></div>
+        <div class="stat"><div class="k">Manca</div><div class="v num" id="s-left">0</div></div>
+        <div class="stat"><div class="k">Da giocare</div><div class="v num" id="s-todo">0</div></div>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="msg" id="msg"></div>
+    </div>
+  </div>
+
+  <div class="players" id="players"></div>
+
+  <div class="actions">
+    <button class="btn primary" id="add" type="button">Aggiungi giocatore</button>
+    <button class="btn" id="equal" type="button">Quote uguali</button>
+    <button class="btn" id="norm" type="button">Porta le quote a 100%</button>
+    <button class="btn" id="reset" type="button">Azzera punteggi</button>
+    <span class="pct-sum num" id="pct-sum"></span>
+  </div>
+  <p class="note">Quota %: parte del target che vuoi chiedere a quel giocatore. Bonus carta %: moltiplica il punteggio base (es. 10 = +10%). Il punteggio ufficiale va inserito come punteggio base della partita. Ogni modifica si salva da sola nella lineup selezionata, su questo dispositivo. Per spostare le lineup tra PC e telefono usa Esporta e Importa backup.</p>
+</div>
+
+<script>
+(function(){
+  var KEY="sorare-lineups-v1", OLD_KEY="sorare-calc-v1";
+  var state={cur:null,lineups:[]};
+  var $=function(id){return document.getElementById(id)};
+
+  function uid(){return "l"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+  function mkPlayer(n){return {name:"Giocatore "+n,pct:20,bonus:0,score:""}}
+  function mkLineup(name,players,target){
+    var ps=players||[1,2,3,4,5].map(mkPlayer);
+    return {id:uid(),name:name||"Nuova lineup",target:target==null?260:target,players:ps,updated:Date.now()};
+  }
+  function L(){
+    for(var i=0;i<state.lineups.length;i++) if(state.lineups[i].id===state.cur) return state.lineups[i];
+    return state.lineups[0];
+  }
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+  function touch(){L().updated=Date.now();save();renderMeta();updateSelectLabel()}
+  function valid(s){return s&&Array.isArray(s.lineups)&&s.lineups.length&&s.lineups.every(function(l){return l&&Array.isArray(l.players)})}
+
+  function load(){
+    try{var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(valid(s)){state=s;if(!L())state.cur=state.lineups[0].id;return}}catch(e){}
+    try{ // migra la versione precedente, se presente
+      var o=JSON.parse(localStorage.getItem(OLD_KEY)||"null");
+      if(o&&Array.isArray(o.players)&&o.players.length){
+        var m=mkLineup("Lineup 1",o.players,num(o.target));state.lineups=[m];state.cur=m.id;save();return}
+    }catch(e){}
+    var f=mkLineup("Lineup 1");state.lineups=[f];state.cur=f.id;
+  }
+
+  function num(v){var n=parseFloat(String(v).replace(",","."));return isFinite(n)?n:0}
+  function fmt(n){return (Math.round(n*10)/10).toLocaleString("it-IT",{maximumFractionDigits:1})}
+  function played(p){return String(p.score).trim()!==""}
+  function when(ts){try{return new Date(ts).toLocaleString("it-IT",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}catch(e){return ""}}
+  function say(t){var m=$("tmsg");m.textContent=t;clearTimeout(say.t);say.t=setTimeout(function(){m.textContent=""},4000)}
+
+  /* ---- lineup UI ---- */
+  function optLabel(l){return l.name+" · "+when(l.updated)}
+  function renderSelect(){
+    var sel=$("lu-select");sel.innerHTML="";
+    state.lineups.slice().sort(function(a,b){return b.updated-a.updated}).forEach(function(l){
+      var o=document.createElement("option");o.value=l.id;o.textContent=optLabel(l);sel.appendChild(o);
+    });
+    sel.value=L().id;
+  }
+  function updateSelectLabel(){
+    var sel=$("lu-select"),o=sel.querySelector('option[value="'+L().id+'"]');
+    if(o)o.textContent=optLabel(L());
+  }
+  function renderMeta(){
+    $("lu-meta").textContent=state.lineups.length+(state.lineups.length===1?" lineup salvata":" lineup salvate")+" · ultima modifica "+when(L().updated);
+  }
+  function showLineup(){
+    renderSelect();renderMeta();
+    $("lu-name").value=L().name;
+    $("target").value=L().target;
+    disarm();build();
+  }
+
+  var armTimer=null;
+  function disarm(){var b=$("lu-del");b.classList.remove("armed");b.textContent="Elimina";clearTimeout(armTimer);armTimer=null}
+
+  $("lu-select").addEventListener("change",function(e){state.cur=e.target.value;save();showLineup()});
+  $("lu-name").addEventListener("input",function(e){L().name=e.target.value;touch()});
+  $("lu-new").addEventListener("click",function(){
+    var l=mkLineup("Lineup "+(state.lineups.length+1));state.lineups.push(l);state.cur=l.id;save();showLineup();say("Nuova lineup creata.");
+  });
+  $("lu-dup").addEventListener("click",function(){
+    var c=L(),copy=JSON.parse(JSON.stringify(c));copy.id=uid();copy.name=c.name+" (copia)";copy.updated=Date.now();
+    state.lineups.push(copy);state.cur=copy.id;save();showLineup();say("Lineup duplicata.");
+  });
+  $("lu-del").addEventListener("click",function(){
+    var b=$("lu-del");
+    if(!b.classList.contains("armed")){
+      b.classList.add("armed");b.textContent="Conferma eliminazione";
+      armTimer=setTimeout(disarm,4000);return;
+    }
+    var id=L().id;
+    state.lineups=state.lineups.filter(function(l){return l.id!==id});
+    if(!state.lineups.length)state.lineups.push(mkLineup("Lineup 1"));
+    state.cur=state.lineups[0].id;save();showLineup();say("Lineup eliminata.");
+  });
+  $("lu-export").addEventListener("click",function(){
+    try{
+      var blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
+      var a=document.createElement("a");a.href=URL.createObjectURL(blob);
+      a.download="sorare-lineups-"+new Date().toISOString().slice(0,10)+".json";
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
+      say("Backup scaricato.");
+    }catch(e){say("Esportazione non riuscita.")}
+  });
+  $("lu-import").addEventListener("click",function(){$("lu-file").click()});
+  $("lu-file").addEventListener("change",function(e){
+    var f=e.target.files&&e.target.files[0];if(!f)return;
+    var r=new FileReader();
+    r.onload=function(){
+      try{
+        var s=JSON.parse(r.result);if(!valid(s))throw 0;
+        var added=0,ids={};state.lineups.forEach(function(l){ids[l.id]=1});
+        s.lineups.forEach(function(l){
+          if(ids[l.id])l.id=uid();
+          l.name=l.name||"Lineup importata";l.updated=l.updated||Date.now();
+          state.lineups.push(l);ids[l.id]=1;added++;
+        });
+        save();showLineup();say("Importate "+added+(added===1?" lineup.":" lineup."));
+      }catch(err){say("File non valido.")}
+      e.target.value="";
+    };
+    r.readAsText(f);
+  });
+
+  /* ---- giocatori e calcolo ---- */
+  var host=$("players");
+  function build(){
+    host.innerHTML="";
+    L().players.forEach(function(p,i){
+      var c=document.createElement("div");c.className="card";c.dataset.i=i;
+      c.innerHTML=
+        '<div class="card-head"><input data-f="name" aria-label="Nome giocatore" id="n'+i+'"><button class="rm" type="button" data-rm="'+i+'" aria-label="Rimuovi giocatore">×</button></div>'+
+        '<div class="fields">'+
+        '<div><label for="p'+i+'">Quota %</label><input data-f="pct" id="p'+i+'" type="number" inputmode="decimal" min="0" step="0.5"></div>'+
+        '<div><label for="b'+i+'">Bonus carta %</label><input data-f="bonus" id="b'+i+'" type="number" inputmode="decimal" min="0" step="0.5"></div>'+
+        '<div><label for="s'+i+'">Punteggio ufficiale</label><input data-f="score" id="s'+i+'" type="number" inputmode="decimal" min="0" step="0.5" placeholder="da giocare"></div>'+
+        '</div>'+
+        '<div class="result"><div class="need num"></div><div class="detail num"></div></div>';
+      host.appendChild(c);
+      c.querySelector('[data-f="name"]').value=p.name;
+      c.querySelector('[data-f="pct"]').value=p.pct;
+      c.querySelector('[data-f="bonus"]').value=p.bonus;
+      c.querySelector('[data-f="score"]').value=p.score;
+    });
+    update();
+  }
+
+  function update(){
+    var lu=L(),players=lu.players;
+    var target=num(lu.target), done=0, wsum=0, todo=0, allw=0;
+    players.forEach(function(p){
+      var b=1+num(p.bonus)/100; allw+=num(p.pct);
+      if(played(p)) done+=num(p.score)*b; else {wsum+=num(p.pct);todo++}
+    });
+    var left=Math.max(0,target-done);
+    $("s-target").textContent=fmt(target);
+    $("s-done").textContent=fmt(done);
+    $("s-left").textContent=fmt(left);
+    $("s-todo").textContent=todo;
+    $("bar").style.width=(target>0?Math.min(100,done/target*100):0)+"%";
+
+    var cards=host.children, anyImpossible=false;
+    players.forEach(function(p,i){
+      var c=cards[i]; if(!c)return;
+      var b=1+num(p.bonus)/100, need=c.querySelector(".need"), det=c.querySelector(".detail");
+      c.classList.toggle("played",played(p));
+      det.className="detail num";
+      if(played(p)){
+        var contrib=num(p.score)*b;
+        need.innerHTML=fmt(contrib)+'<small>pt fatti</small>';
+        det.textContent="base "+fmt(num(p.score))+" × "+fmt(b)+" bonus";
+        var plan=target*(allw>0?num(p.pct)/allw:0);
+        if(plan>0){var d=contrib-plan; det.textContent+=" · "+(d>=0?"+":"")+fmt(d)+" vs quota"; det.classList.add(d>=0?"good":"bad")}
+      } else {
+        var share=0;
+        if(left>0&&wsum>0) share=left*num(p.pct)/wsum;
+        var base=share/b;
+        need.innerHTML=fmt(base)+'<small>base da fare</small>';
+        det.textContent=left>0?("= "+fmt(share)+" pt con bonus"):"obiettivo già raggiunto";
+        if(base>100){det.classList.add("bad");det.textContent+=" · oltre 100, difficile";anyImpossible=true}
+      }
+    });
+
+    var m=$("msg");m.className="msg";
+    if(target<=0){m.textContent="Inserisci il punteggio da raggiungere."}
+    else if(done>=target){m.textContent="Obiettivo raggiunto con "+fmt(done-target)+" punti in più.";m.classList.add("good")}
+    else if(todo===0){m.textContent="Tutti hanno giocato: mancano "+fmt(left)+" punti.";m.classList.add("bad")}
+    else if(wsum<=0){m.textContent="I giocatori rimasti hanno quota 0%: assegna una quota.";m.classList.add("warn")}
+    else if(anyImpossible){m.textContent="Manca un punteggio base sopra 100 a qualcuno: obiettivo difficile.";m.classList.add("warn")}
+    else {m.textContent="Mancano "+fmt(left)+" punti, divisi tra "+todo+(todo===1?" giocatore.":" giocatori.")}
+
+    var ps=$("pct-sum");ps.textContent="Somma quote: "+fmt(allw)+"%";
+    ps.classList.toggle("bad",Math.abs(allw-100)>0.05);
+  }
+
+  host.addEventListener("input",function(e){
+    var f=e.target.dataset.f; if(!f)return;
+    var i=+e.target.closest(".card").dataset.i;
+    L().players[i][f]=e.target.value;
+    touch();update();
+  });
+  host.addEventListener("click",function(e){
+    var r=e.target.closest("[data-rm]"); if(!r)return;
+    if(L().players.length<=1)return;
+    L().players.splice(+r.dataset.rm,1);touch();build();
+  });
+  $("target").addEventListener("input",function(e){L().target=e.target.value;touch();update()});
+  $("add").addEventListener("click",function(){
+    var ps=L().players;if(ps.length>=10)return;
+    var p=mkPlayer(ps.length+1);p.pct=0;ps.push(p);touch();build();
+  });
+  $("equal").addEventListener("click",function(){
+    var ps=L().players,q=Math.round(1000/ps.length)/10;
+    ps.forEach(function(p){p.pct=q});touch();build();
+  });
+  $("norm").addEventListener("click",function(){
+    var ps=L().players,s=0;ps.forEach(function(p){s+=num(p.pct)});
+    if(s<=0)return;
+    ps.forEach(function(p){p.pct=Math.round(num(p.pct)/s*1000)/10});touch();build();
+  });
+  $("reset").addEventListener("click",function(){
+    L().players.forEach(function(p){p.score=""});touch();build();
+  });
+
+  load();
+  showLineup();
+
+  if("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+    window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+  }
+})();
+</script>
+</body>
+</html>

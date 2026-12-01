@@ -1,0 +1,12 @@
+{
+  "name": "Calcolatore Sorare",
+  "short_name": "Sorare Calc",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0e1118",
+  "theme_color": "#2b55e0",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
